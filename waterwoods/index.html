@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waterwoods — Grow your forest with every sip</title>
+  <link rel="icon" type="image/jpeg" href="./assets/media/logo_minimal.jpeg">
+  <style>
+    @font-face {
+      font-family: 'Cormorant Garamond';
+      font-style: normal;
+      font-weight: 300 600;
+      font-display: block;
+      src: url('./assets/fonts/cormorant-garamond-normal.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Cormorant Garamond';
+      font-style: italic;
+      font-weight: 300 600;
+      font-display: block;
+      src: url('./assets/fonts/cormorant-garamond-italic.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 100 700;
+      font-display: block;
+      src: url('./assets/fonts/inter.woff2') format('woff2');
+    }
+
+    :root {
+      --stage: #071e24;
+      --stage2: #0d2d35;
+      --accent: #5eead4;
+      --mist: #eef5f2;
+      --ink: #0b1f24;
+      --card: #0c2830;
+      --photo-bg: #12333c;
+
+      --u: min(calc(100vw / 1440), calc(100vh / 900));
+      --navc: #0b1f24;
+      --grow: 0;
+      --ct: 33%;
+      --cr: 41.5%;
+      --cb: 25.5%;
+      --cl: 41.5%;
+      --cr0: calc(18 * var(--u));
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      :root {
+        --u: min(calc(100vw / 390), calc(100vh / 844));
+        --u: min(calc(100vw / 390), calc(100svh / 844));
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background: var(--mist);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    #heroWrap {
+      position: relative;
+      width: 100%;
+      height: 191vh;
+    }
+
+    #stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100lvh;
+      overflow: hidden;
+      background: var(--mist);
+    }
+
+    /* 1. Loader glow & 2. Loader caption (z 1) */
+    .loader-glow {
+      position: absolute;
+      left: 50%;
+      top: 60%;
+      width: calc(620 * var(--u));
+      height: calc(620 * var(--u));
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(closest-side,
+          rgba(94, 234, 212, .45),
+          rgba(94, 234, 212, .16) 45%,
+          transparent 100%);
+      filter: blur(calc(18 * var(--u)));
+      pointer-events: none;
+      z-index: 1;
+      will-change: opacity, transform;
+    }
+
+    .loader-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 80.6%;
+      text-align: center;
+      font-weight: 300;
+      font-size: max(11px, calc(13 * var(--u)));
+      color: rgba(11, 31, 36, .55);
+      letter-spacing: .01em;
+      pointer-events: none;
+      z-index: 1;
+      will-change: opacity;
+    }
+
+    /* 3. Video layer (z 5) */
+    .vid {
+      position: absolute;
+      inset: 0;
+      background: var(--stage);
+      clip-path: inset(var(--ct) var(--cr) var(--cb) var(--cl) round var(--cr0));
+      z-index: 5;
+      will-change: clip-path;
+      overflow: hidden;
+    }
+
+    .vid-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--stage) url('./assets/media/Screenshot_20261212_172658_Waterwoods.jpg') center / cover no-repeat;
+    }
+
+    .vid video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .vid::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg,
+          rgba(7, 30, 36, .35),
+          transparent 30%,
+          transparent 62%,
+          rgba(7, 30, 36, .35));
+      opacity: var(--grow);
+      pointer-events: none;
+    }
+
+    /* 4. Nav (z 40, fixed across hero + bento flow) */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(72 * var(--u));
+      color: var(--navc);
+      z-index: 40;
+      pointer-events: auto;
+      background: rgba(238, 245, 242, var(--nav-bg, 0));
+      backdrop-filter: blur(calc(14px * var(--nav-bg, 0)));
+      -webkit-backdrop-filter: blur(calc(14px * var(--nav-bg, 0)));
+      transition: background-color .15s linear;
+    }
+
+    .nav-logo {
+      position: absolute;
+      left: calc(32 * var(--u));
+      top: calc(24 * var(--u));
+      display: inline-flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: max(17px, calc(26 * var(--u)));
+      line-height: 1;
+      letter-spacing: .04em;
+    }
+
+    .nav-logo-mark {
+      width: calc(22 * var(--u));
+      height: calc(22 * var(--u));
+      min-width: 18px;
+      min-height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 0 0 1px rgba(94, 234, 212, .35);
+    }
+
+    .nav-links {
+      position: absolute;
+      left: 50%;
+      top: calc(28 * var(--u));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: calc(40 * var(--u));
+      font-weight: 500;
+      font-size: max(11px, calc(13.5 * var(--u)));
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: opacity .2s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform .22s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: .78;
+    }
+
+    .nav-links a.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-right {
+      position: absolute;
+      right: calc(30 * var(--u));
+      top: calc(23 * var(--u));
+      display: flex;
+      align-items: center;
+      gap: calc(18 * var(--u));
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(6 * var(--u));
+      font-weight: 500;
+      font-size: max(11px, calc(12.5 * var(--u)));
+      letter-spacing: .06em;
+    }
+
+    .lang-btn {
+      padding: 4px 2px;
+      opacity: .48;
+      transition: opacity .2s ease;
+    }
+
+    .lang-btn.is-active,
+    .lang-btn:hover {
+      opacity: 1;
+    }
+
+    .lang-sep {
+      opacity: .35;
+      user-select: none;
+    }
+
+    .menu-btn {
+      position: relative;
+      width: max(24px, calc(46 * var(--u)));
+      height: max(24px, calc(24 * var(--u)));
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+      gap: calc(13 * var(--u));
+      padding: 0;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: currentColor;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+
+    .menu-btn[aria-expanded="true"] span:first-child {
+      transform: translateY(calc(7.25 * var(--u))) rotate(12deg);
+    }
+
+    .menu-btn[aria-expanded="true"] span:last-child {
+      transform: translateY(calc(-7.25 * var(--u))) rotate(-12deg);
+    }
+
+    .nav-hairline {
+      position: absolute;
+      left: calc(32 * var(--u));
+      right: calc(30 * var(--u));
+      top: calc(71 * var(--u));
+      height: 1px;
+      background: currentColor;
+      opacity: .55;
+      pointer-events: none;
+    }
+
+    /* Minimal Drawer for Menu Button */
+    .nav-drawer {
+      position: absolute;
+      top: calc(72 * var(--u));
+      right: calc(30 * var(--u));
+      width: min(300px, calc(100vw - 40px));
+      padding: 20px 22px;
+      background: rgba(7, 30, 36, .92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(94, 234, 212, .25);
+      border-radius: 14px;
+      color: var(--mist);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 40;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+
+    .nav-drawer.is-open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .nav-drawer a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(238, 245, 242, .12);
+    }
+
+    .nav-drawer a:last-child {
+      border-bottom: 0;
+      color: var(--accent);
+    }
+
+    /* 5. Hero side UI (z 11) */
+    .hero-side {
+      position: absolute;
+      inset: 0;
+      color: #ffffff;
+      z-index: 11;
+      pointer-events: none;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .hero-note {
+      position: absolute;
+      left: 2.2%;
+      top: 12.9%;
+      pointer-events: auto;
+    }
+
+    .hero-note-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: calc(6 * var(--u)) calc(10 * var(--u));
+      font-weight: 500;
+      font-size: max(11px, calc(13.5 * var(--u)));
+    }
+
+    .hero-note-sub {
+      margin-top: calc(10 * var(--u));
+      font-weight: 400;
+      font-size: max(11px, calc(13 * var(--u)));
+      line-height: 1.45;
+      opacity: .8;
+    }
+
+    .badge-card {
+      position: absolute;
+      left: 2.3%;
+      top: 25.5%;
+      width: 20.2%;
+      border: 1px solid rgba(94, 234, 212, .65);
+      border-radius: calc(16 * var(--u));
+      background: rgba(7, 30, 36, .28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-align: center;
+      padding: calc(16 * var(--u)) calc(14 * var(--u)) calc(15 * var(--u));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      pointer-events: auto;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(8 * var(--u));
+    }
+
+    .laurel {
+      width: calc(38 * var(--u));
+      height: calc(52 * var(--u));
+      flex-shrink: 0;
+    }
+
+    .laurel.mirror {
+      transform: scaleX(-1);
+    }
+
+    .badge-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(3 * var(--u));
+    }
+
+    .badge-kicker {
+      font-size: max(11px, calc(9.5 * var(--u)));
+      font-weight: 500;
+      letter-spacing: .18em;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .badge-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: max(22px, calc(34 * var(--u)));
+      line-height: 1;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .badge-title {
+      margin-top: calc(10 * var(--u));
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: max(15px, calc(22 * var(--u)));
+      line-height: 1.12;
+    }
+
+    .badge-sub {
+      margin-top: calc(6 * var(--u));
+      font-size: max(11px, calc(12 * var(--u)));
+      line-height: 1.42;
+      opacity: .84;
+    }
+
+    .photo-card {
+      position: absolute;
+      left: 2.3%;
+      top: 49.5%;
+      width: 20.2%;
+      height: auto;
+      max-height: 44.5%;
+      aspect-ratio: 4 / 5;
+      border-radius: calc(14 * var(--u));
+      overflow: hidden;
+      background: #07191d;
+      pointer-events: auto;
+      box-shadow: 0 calc(14 * var(--u)) calc(36 * var(--u)) rgba(7, 30, 36, .35);
+    }
+
+    .photo-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transition: opacity .75s ease;
+    }
+
+    .photo-card img.is-active {
+      opacity: 1;
+    }
+
+    /* 6. Shared Title Block (z 12) */
+    .title-block {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: calc(400 * var(--u));
+      z-index: 12;
+      color: var(--ink);
+      will-change: transform, color;
+      pointer-events: none;
+    }
+
+    .title-block h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: calc(62 * var(--u));
+      line-height: .88;
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+
+    .title-block p {
+      margin-top: calc(28 * var(--u));
+      width: calc(390 * var(--u));
+      max-width: 100%;
+      font-weight: 400;
+      font-size: max(12px, calc(16.5 * var(--u)));
+      line-height: 1.6;
+    }
+
+    /* 7. Hero CTA (z 12) */
+    .hero-cta {
+      position: absolute;
+      left: 67.5%;
+      top: 62.4%;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: calc(16 * var(--u));
+      color: #ffffff;
+      font-weight: 500;
+      font-size: max(12px, calc(15 * var(--u)));
+      letter-spacing: .32em;
+      opacity: 0;
+      will-change: opacity, transform;
+      transition: color .2s ease;
+    }
+
+    .hero-cta:hover {
+      color: var(--accent);
+    }
+
+    .hero-cta svg {
+      width: calc(34 * var(--u));
+      height: calc(12 * var(--u));
+      transition: transform .25s ease;
+    }
+
+    .hero-cta:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* 8. Bottom prompt (z 12) */
+    .explore {
+      position: absolute;
+      left: 50%;
+      top: 94.3%;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--navc);
+      font-weight: 500;
+      font-size: max(11px, calc(13 * var(--u)));
+      letter-spacing: .24em;
+      white-space: nowrap;
+      will-change: opacity;
+    }
+
+    .explore-line {
+      margin-top: calc(10 * var(--u));
+      width: 1px;
+      height: calc(40 * var(--u));
+      background: currentColor;
+      opacity: .7;
+    }
+
+    /* 9. Panel (z 30) */
+    .panel {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 91%;
+      background: var(--mist);
+      color: var(--ink);
+      border-radius: calc(28 * var(--u)) calc(28 * var(--u)) 0 0;
+      transform: translateY(100vh);
+      z-index: 30;
+      overflow: hidden;
+      will-change: transform;
+      box-shadow: 0 -16px 48px rgba(7, 30, 36, .22);
+    }
+
+    .panel-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .panel-title {
+      position: absolute;
+      left: calc(48 * var(--u));
+      top: calc(52 * var(--u));
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: calc(74 * var(--u));
+      line-height: .86;
+      letter-spacing: -.015em;
+      color: var(--ink);
+      transform-origin: 0 0;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .panel-title .w-thin {
+      font-weight: 300;
+    }
+
+    .panel-title .w-bold {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .panel-copy {
+      position: absolute;
+      left: calc(48 * var(--u));
+      top: calc(168 * var(--u));
+      width: calc(430 * var(--u));
+      max-width: calc(100% - 96 * var(--u));
+      font-weight: 400;
+      font-size: max(12px, calc(14.5 * var(--u)));
+      line-height: 1.55;
+      color: rgba(11, 31, 36, .82);
+      will-change: transform, opacity;
+    }
+
+    .panel-cta {
+      position: absolute;
+      left: calc(48 * var(--u));
+      top: calc(262 * var(--u));
+      display: inline-flex;
+      align-items: center;
+      gap: calc(14 * var(--u));
+      font-weight: 500;
+      font-size: max(11px, calc(13.5 * var(--u)));
+      letter-spacing: .24em;
+      color: var(--ink);
+      will-change: transform, opacity;
+      transition: opacity .2s ease;
+    }
+
+    .panel-cta:hover {
+      opacity: .7;
+    }
+
+    .panel-cta svg {
+      width: calc(30 * var(--u));
+      height: calc(12 * var(--u));
+      transition: transform .25s ease;
+    }
+
+    .panel-cta:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* Text Card inside panel */
+    .text-card {
+      position: absolute;
+      left: calc(48 * var(--u));
+      top: calc(336 * var(--u));
+      width: calc(430 * var(--u));
+      height: calc(430 * var(--u));
+      background: var(--card);
+      color: var(--mist);
+      border-radius: calc(14 * var(--u));
+      padding: calc(30 * var(--u));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      will-change: transform, opacity;
+    }
+
+    .text-card h2 {
+      margin-top: calc(4 * var(--u));
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: max(24px, calc(38 * var(--u)));
+      line-height: 1.12;
+      color: var(--mist);
+    }
+
+    .text-card p {
+      margin-top: calc(22 * var(--u));
+      max-width: calc(330 * var(--u));
+      font-weight: 400;
+      font-size: max(12px, calc(13.5 * var(--u)));
+      line-height: 1.55;
+      color: rgba(238, 245, 242, .85);
+    }
+
+    .text-card-link {
+      position: absolute;
+      right: calc(30 * var(--u));
+      bottom: calc(26 * var(--u));
+      font-size: max(11px, calc(13 * var(--u)));
+      font-weight: 400;
+      color: var(--mist);
+      padding-bottom: 2px;
+      border-bottom: 1px solid rgba(238, 245, 242, .75);
+      transition: color .2s ease, border-color .2s ease;
+    }
+
+    .text-card-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Editorial Tiles L & R */
+    .tile {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: calc(14 * var(--u));
+      overflow: hidden;
+      background: var(--photo-bg);
+      box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(11, 31, 36, .18);
+      transform-origin: center center;
+      will-change: transform, width, height;
+      display: block;
+    }
+
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+
+    .tile:hover img {
+      transform: scale(1.03);
+    }
+
+    .tile-l img {
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .tile-r {
+      background: #061518;
+    }
+
+    .tile-r img {
+      object-fit: contain;
+      object-position: center;
+    }
+
+    /* Portrait tier (max-aspect-ratio: 1/1) */
+    @media (max-aspect-ratio: 1/1) {
+      .nav {
+        height: calc(64 * var(--u));
+      }
+
+      .nav-logo {
+        left: calc(20 * var(--u));
+        top: calc(20 * var(--u));
+        font-size: max(16px, calc(20 * var(--u)));
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-right {
+        right: calc(20 * var(--u));
+        top: calc(18 * var(--u));
+        gap: calc(12 * var(--u));
+      }
+
+      .nav-hairline {
+        left: calc(20 * var(--u));
+        right: calc(20 * var(--u));
+        top: calc(63 * var(--u));
+      }
+
+      .loader-glow {
+        width: calc(320 * var(--u));
+        height: calc(320 * var(--u));
+        top: 56%;
+      }
+
+      .loader-caption {
+        top: 83%;
+      }
+
+      .vid::after {
+        background: linear-gradient(180deg,
+            rgba(7, 30, 36, .52) 0%,
+            rgba(7, 30, 36, .28) 36%,
+            rgba(7, 30, 36, .72) 64%,
+            rgba(7, 30, 36, .86) 100%);
+      }
+
+      .hero-note {
+        left: calc(20 * var(--u));
+        right: calc(20 * var(--u));
+        top: calc(84 * var(--u));
+      }
+
+      .badge-card,
+      .photo-card {
+        display: none;
+      }
+
+      .title-block {
+        width: calc(350 * var(--u));
+      }
+
+      .title-block h1 {
+        font-size: calc(44 * var(--u));
+      }
+
+      .title-block p {
+        margin-top: calc(16 * var(--u));
+        width: 100%;
+        font-size: max(13px, calc(14.5 * var(--u)));
+      }
+
+      .hero-cta {
+        left: calc(20 * var(--u));
+        top: 76%;
+      }
+
+      .explore {
+        top: 93%;
+      }
+
+      .tile-r img {
+        object-fit: cover;
+      }
+
+      .panel-inner {
+        padding: calc(26 * var(--u)) calc(20 * var(--u)) 0;
+      }
+
+      .panel-title {
+        position: relative;
+        left: auto;
+        top: auto;
+        font-size: calc(44 * var(--u));
+      }
+
+      .panel-copy {
+        position: relative;
+        left: auto;
+        top: auto;
+        margin-top: calc(14 * var(--u));
+        width: 100%;
+        max-width: 100%;
+        font-size: max(12.5px, calc(13.5 * var(--u)));
+      }
+
+      .panel-cta {
+        position: relative;
+        left: auto;
+        top: auto;
+        margin-top: calc(18 * var(--u));
+      }
+
+      .text-card {
+        position: relative;
+        left: auto;
+        top: auto;
+        margin-top: calc(22 * var(--u));
+        width: 100%;
+        height: auto;
+        min-height: calc(210 * var(--u));
+        padding: calc(22 * var(--u));
+      }
+
+      .text-card h2 {
+        margin-top: 0;
+        font-size: max(21px, calc(24 * var(--u)));
+      }
+
+      .text-card p {
+        margin-top: calc(12 * var(--u));
+        max-width: 100%;
+        font-size: max(12.5px, calc(13 * var(--u)));
+      }
+
+      .text-card-link {
+        position: static;
+        right: auto;
+        bottom: auto;
+        align-self: flex-end;
+        margin-top: calc(18 * var(--u));
+      }
+    }
+
+    /* 10. Scroll-Linked Bento Flow Sections (#app, #features, #platforms) */
+    #bentoFlow {
+      position: relative;
+      z-index: 35;
+      background: var(--mist);
+      color: var(--ink);
+    }
+
+    .bento-section {
+      position: relative;
+      padding: calc(92 * var(--u)) calc(48 * var(--u)) calc(44 * var(--u));
+      border-top: 1px solid rgba(11, 31, 36, .13);
+    }
+
+    .bento-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: calc(32 * var(--u));
+      margin-bottom: calc(40 * var(--u));
+      transform-origin: 0 0;
+      will-change: transform, opacity;
+    }
+
+    .bento-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: calc(74 * var(--u));
+      line-height: .86;
+      letter-spacing: -.015em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .bento-title .w-thin {
+      font-weight: 300;
+    }
+
+    .bento-title .w-bold {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .bento-lead {
+      max-width: calc(470 * var(--u));
+      font-weight: 400;
+      font-size: max(13px, calc(14.5 * var(--u)));
+      line-height: 1.58;
+      color: rgba(11, 31, 36, .8);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: calc(24 * var(--u));
+      align-items: stretch;
+    }
+
+    .b-span-3 {
+      grid-column: span 3;
+    }
+
+    .b-span-4 {
+      grid-column: span 4;
+    }
+
+    .b-span-5 {
+      grid-column: span 5;
+    }
+
+    .b-span-6 {
+      grid-column: span 6;
+    }
+
+    .b-span-12 {
+      grid-column: span 12;
+    }
+
+    .b-row-2 {
+      grid-row: span 2;
+    }
+
+    .bento-card {
+      position: relative;
+      border-radius: calc(14 * var(--u));
+      padding: calc(28 * var(--u));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: calc(14 * var(--u));
+      will-change: transform, opacity;
+    }
+
+    .bento-card.is-dark {
+      background: var(--card);
+      color: var(--mist);
+      box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(11, 31, 36, .16);
+    }
+
+    .bento-card.is-light {
+      background: #e4efea;
+      color: var(--ink);
+      border: 1px solid rgba(11, 31, 36, .11);
+    }
+
+    .bento-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(10 * var(--u));
+      flex-wrap: wrap;
+    }
+
+    .bento-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: calc(4 * var(--u)) calc(11 * var(--u));
+      border-radius: 999px;
+      font-size: max(11px, calc(11 * var(--u)));
+      font-weight: 500;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      border: 1px solid rgba(94, 234, 212, .5);
+      color: var(--accent);
+      background: rgba(94, 234, 212, .1);
+    }
+
+    .bento-card.is-light .bento-badge {
+      border-color: rgba(11, 31, 36, .24);
+      color: var(--ink);
+      background: rgba(11, 31, 36, .06);
+    }
+
+    .bento-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: max(24px, calc(34 * var(--u)));
+      line-height: 1.1;
+    }
+
+    .bento-card.is-dark h3 {
+      color: var(--mist);
+    }
+
+    .bento-card.is-light h3 {
+      color: var(--ink);
+    }
+
+    .bento-card p {
+      font-weight: 400;
+      font-size: max(12.5px, calc(13.8 * var(--u)));
+      line-height: 1.58;
+    }
+
+    .bento-card.is-dark p {
+      color: rgba(238, 245, 242, .84);
+    }
+
+    .bento-card.is-light p {
+      color: rgba(11, 31, 36, .8);
+    }
+
+    .bento-list {
+      margin-top: calc(4 * var(--u));
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--u));
+    }
+
+    .bento-list li {
+      position: relative;
+      padding-left: calc(16 * var(--u));
+      font-size: max(12.5px, calc(13.5 * var(--u)));
+      line-height: 1.5;
+    }
+
+    .bento-card.is-dark .bento-list li {
+      color: rgba(238, 245, 242, .85);
+    }
+
+    .bento-card.is-light .bento-list li {
+      color: rgba(11, 31, 36, .82);
+    }
+
+    .bento-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: calc(8 * var(--u));
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .bento-card.is-light .bento-list li::before {
+      background: var(--ink);
+      opacity: .55;
+    }
+
+    /* Bento 2x2 Stats Cluster */
+    .bento-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(16 * var(--u));
+      will-change: transform, opacity;
+    }
+
+    .bento-stat {
+      border-radius: calc(14 * var(--u));
+      padding: calc(22 * var(--u));
+      background: #e4efea;
+      border: 1px solid rgba(11, 31, 36, .11);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: calc(10 * var(--u));
+    }
+
+    .bento-stat.is-accent {
+      background: var(--card);
+      color: var(--mist);
+      border-color: transparent;
+    }
+
+    .bento-stat-val {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: max(30px, calc(44 * var(--u)));
+      line-height: .95;
+      color: var(--ink);
+    }
+
+    .bento-stat.is-accent .bento-stat-val {
+      color: var(--accent);
+    }
+
+    .bento-stat-label {
+      font-size: max(11.5px, calc(12.5 * var(--u)));
+      line-height: 1.4;
+      color: rgba(11, 31, 36, .74);
+    }
+
+    .bento-stat.is-accent .bento-stat-label {
+      color: rgba(238, 245, 242, .8);
+    }
+
+    /* Bento Photo Tile (mirrors Tile L & Tile R tilt-to-straighten effect) */
+    .bento-photo {
+      position: relative;
+      border-radius: calc(14 * var(--u));
+      overflow: hidden;
+      background: #061518;
+      box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(11, 31, 36, .18);
+      min-height: calc(340 * var(--u));
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    .bento-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 52%;
+      display: block;
+      transform: scale(1.18);
+      transition: transform .5s ease;
+    }
+
+    .bento-photo:hover img {
+      transform: scale(1.21);
+    }
+
+    /* Bento Roadmap Strip */
+    .bento-roadmap-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: calc(14 * var(--u));
+      margin-top: calc(6 * var(--u));
+    }
+
+    .roadmap-step {
+      padding: calc(16 * var(--u));
+      border-radius: calc(12 * var(--u));
+      background: rgba(7, 30, 36, .55);
+      border: 1px solid rgba(94, 234, 212, .26);
+      font-size: max(12px, calc(13 * var(--u)));
+      line-height: 1.48;
+      color: rgba(238, 245, 242, .88);
+    }
+
+    .roadmap-step.is-wip {
+      border-style: dashed;
+      border-color: rgba(238, 245, 242, .3);
+      color: rgba(238, 245, 242, .74);
+    }
+
+    .roadmap-step strong {
+      display: block;
+      font-size: max(11px, calc(11 * var(--u)));
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: calc(6 * var(--u));
+    }
+
+    .roadmap-step.is-wip strong {
+      color: rgba(238, 245, 242, .72);
+    }
+
+    @media (max-aspect-ratio: 1/1),
+    (max-width: 900px) {
+      .bento-section {
+        padding: calc(52 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u));
+      }
+
+      #bentoFlow .bento-section:first-child {
+        padding-top: calc(24 * var(--u));
+      }
+
+      .bento-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(14 * var(--u));
+        margin-bottom: calc(24 * var(--u));
+      }
+
+      .bento-title {
+        font-size: calc(38 * var(--u));
+        line-height: .94;
+        white-space: normal;
+      }
+
+      .bento-lead {
+        max-width: 100%;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+        gap: calc(16 * var(--u));
+      }
+
+      .b-span-3,
+      .b-span-4,
+      .b-span-5,
+      .b-span-6,
+      .b-span-12 {
+        grid-column: span 1;
+      }
+
+      .b-row-2 {
+        grid-row: span 1;
+      }
+
+      .bento-stat-val {
+        font-size: max(26px, calc(36 * var(--u)));
+      }
+
+      .bento-photo {
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+      }
+
+      .bento-roadmap-steps {
+        grid-template-columns: 1fr;
+        gap: calc(10 * var(--u));
+      }
+    }
+
+    /* 3-Step Flow inside #app */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: calc(18 * var(--u));
+      margin-top: calc(6 * var(--u));
+    }
+
+    .step-item {
+      padding: calc(18 * var(--u));
+      border-radius: calc(12 * var(--u));
+      background: rgba(11, 31, 36, .045);
+      border: 1px solid rgba(11, 31, 36, .09);
+      display: flex;
+      flex-direction: column;
+      gap: calc(6 * var(--u));
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: max(22px, calc(28 * var(--u)));
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ink);
+      opacity: .45;
+    }
+
+    .step-item strong {
+      font-size: max(13.5px, calc(14.5 * var(--u)));
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .step-item span {
+      font-size: max(12.5px, calc(13.2 * var(--u)));
+      line-height: 1.5;
+      color: rgba(11, 31, 36, .78);
+    }
+
+    /* Screenshot Placeholder Tile (ready to swap for real <img>) */
+    .bento-placeholder {
+      position: relative;
+      border-radius: calc(14 * var(--u));
+      padding: calc(28 * var(--u));
+      background: linear-gradient(155deg, #0b262e 0%, #071e24 100%);
+      border: 1.5px dashed rgba(94, 234, 212, .38);
+      color: var(--mist);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: calc(10 * var(--u));
+      min-height: calc(210 * var(--u));
+      will-change: transform, opacity;
+    }
+
+    .placeholder-kicker {
+      font-size: max(11px, calc(11 * var(--u)));
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .bento-placeholder strong {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: max(22px, calc(28 * var(--u)));
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .bento-placeholder span {
+      max-width: 38ch;
+      font-size: max(12px, calc(13 * var(--u)));
+      line-height: 1.5;
+      color: rgba(238, 245, 242, .72);
+    }
+
+    /* Platform Action Buttons */
+    .plat-actions {
+      margin-top: auto;
+      padding-top: calc(14 * var(--u));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: calc(12 * var(--u));
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+      padding: calc(11 * var(--u)) calc(18 * var(--u));
+      border-radius: 999px;
+      font-size: max(12px, calc(13 * var(--u)));
+      font-weight: 500;
+      letter-spacing: .04em;
+      transition: transform .2s ease, opacity .2s ease, background-color .2s ease;
+    }
+
+    .store-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .store-btn.is-primary {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .store-btn.is-secondary {
+      background: rgba(11, 31, 36, .08);
+      color: var(--ink);
+      border: 1px solid rgba(11, 31, 36, .22);
+    }
+
+    .store-btn.is-secondary:hover {
+      background: rgba(11, 31, 36, .13);
+    }
+
+    .store-note {
+      font-size: max(11.5px, calc(12 * var(--u)));
+      opacity: .68;
+    }
+
+    /* Minimal Editorial Footer */
+    .site-footer {
+      border-top: 1px solid rgba(11, 31, 36, .13);
+      padding: calc(36 * var(--u)) calc(48 * var(--u)) calc(48 * var(--u));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(20 * var(--u));
+      font-size: max(12px, calc(13 * var(--u)));
+      color: rgba(11, 31, 36, .72);
+    }
+
+    .footer-brand a {
+      font-weight: 500;
+      color: var(--ink);
+      border-bottom: 1px solid rgba(11, 31, 36, .28);
+      padding-bottom: 1px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: calc(24 * var(--u));
+    }
+
+    .footer-links a {
+      transition: color .2s ease, opacity .2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      opacity: 1;
+    }
+
+    @media (max-aspect-ratio: 1/1),
+    (max-width: 900px) {
+      .steps-row {
+        grid-template-columns: 1fr;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(14 * var(--u));
+        padding: calc(32 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u));
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Fixed Nav across Hero & Bento Flow -->
+  <header class="nav" id="nav">
+    <a href="#" class="nav-logo" id="navLogo" aria-label="Waterwoods Home">
+      <img class="nav-logo-mark" src="./assets/media/logo_minimal.jpeg" alt="" aria-hidden="true">
+      <span>WATERWOODS</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#app" data-scroll-section="app" data-i18n="navApp">THE APP</a>
+      <a href="#features" data-scroll-section="features" data-i18n="navFeatures">FEATURES</a>
+      <a href="#platforms" data-scroll-section="platforms" data-i18n="navPlatforms">ANDROID &amp; IOS</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+      </div>
+
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+        aria-controls="navDrawer">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="nav-hairline" aria-hidden="true"></div>
+
+    <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+      <a href="#app" data-scroll-section="app" data-i18n="navApp">THE APP</a>
+      <a href="#features" data-scroll-section="features" data-i18n="navFeatures">FEATURES</a>
+      <a href="#platforms" data-scroll-section="platforms" data-i18n="navPlatforms">ANDROID &amp; IOS</a>
+      <a href="#platforms" data-scroll-section="platforms" data-i18n="drawerDownload">DOWNLOAD →</a>
+    </div>
+  </header>
+
+  <div id="heroWrap">
+    <main id="stage">
+      <!-- 1. Loader glow -->
+      <div class="loader-glow" id="loaderGlow" aria-hidden="true"></div>
+
+      <!-- 2. Loader caption -->
+      <p class="loader-caption" id="loaderCaption" data-i18n="loaderCaption">Every sip grows your forest.</p>
+
+      <!-- 3. Video layer -->
+      <div class="vid" id="vidLayer">
+        <div class="vid-poster" aria-hidden="true"></div>
+        <video id="heroVideo" muted playsinline preload="auto">
+          <source src="./assets/media/gemini_generated_video_513422b9.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- 5. Hero side UI -->
+      <div class="hero-side" id="heroSide">
+        <div class="hero-note">
+          <div class="hero-note-top">
+            <span data-i18n="noteTitle">Hydrate mindfully with Waterwoods</span>
+          </div>
+          <p class="hero-note-sub" data-i18n-html="noteSub">Daily water goals, streaks,<br>and a living tree.</p>
+        </div>
+
+        <div class="badge-card">
+          <div class="badge-row">
+            <svg class="laurel" viewBox="0 0 46 62" fill="none" aria-hidden="true">
+              <path d="M36 56C20 49 11 36 12 19C12.5 12 15 7 18 4" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linecap="round" />
+              <path d="M12 22C7 19 5 14 7 10C11 11 14 15 12 22Z" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linejoin="round" />
+              <path d="M13 33C7 31 4 27 5 22C10 23 13 27 13 33Z" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linejoin="round" />
+              <path d="M18 43C12 43 8 40 8 35C13 35 17 38 18 43Z" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linejoin="round" />
+              <path d="M27 51C21 53 16 51 15 47C20 45 25 47 27 51Z" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linejoin="round" />
+              <path d="M16 14C20 10 25 9 29 11C26 15 21 16 16 14Z" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linejoin="round" />
+              <path d="M16 26C21 23 26 23 29 26C25 29 20 29 16 26Z" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linejoin="round" />
+            </svg>
+            <div class="badge-metric">
+              <span class="badge-kicker" data-i18n="badgeKicker">EFSA · DGE</span>
+              <span class="badge-value" data-i18n="badgeValue">1.5–2.5 L</span>
+            </div>
+            <svg class="laurel mirror" viewBox="0 0 46 62" fill="none" aria-hidden="true">
+              <path d="M36 56C20 49 11 36 12 19C12.5 12 15 7 18 4" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linecap="round" />
+              <path d="M12 22C7 19 5 14 7 10C11 11 14 15 12 22Z" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linejoin="round" />
+              <path d="M13 33C7 31 4 27 5 22C10 23 13 27 13 33Z" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linejoin="round" />
+              <path d="M18 43C12 43 8 40 8 35C13 35 17 38 18 43Z" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linejoin="round" />
+              <path d="M27 51C21 53 16 51 15 47C20 45 25 47 27 51Z" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linejoin="round" />
+              <path d="M16 14C20 10 25 9 29 11C26 15 21 16 16 14Z" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linejoin="round" />
+              <path d="M16 26C21 23 26 23 29 26C25 29 20 29 16 26Z" stroke="#eef5f2" stroke-width="1.3"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="badge-title" data-i18n="badgeTitle">Guided by health science</div>
+          <div class="badge-sub" data-i18n-html="badgeSub">Recommended minimum daily intake for adults. Adaptable to
+            your personal routine.</div>
+        </div>
+
+        <div class="photo-card" id="photoCard" aria-label="Waterwoods editorial moments">
+          <img class="is-active" src="./assets/media/1797097055321.jpg" alt="Bleib im Flow — Waterwoods">
+          <img src="./assets/media/1797097522787.jpg" alt="Jetzt starten — Waterwoods App">
+          <img src="./assets/media/1797097530844.jpg" alt="Deine Balance — Täglich erinnert">
+        </div>
+      </div>
+
+      <!-- 6. Shared Title Block -->
+      <div class="title-block" id="titleBlock">
+        <h1>WATERWOODS</h1>
+        <p data-i18n="heroBody">Regular hydration supports focus, energy, and well-being. Waterwoods turns your daily
+          water goal into a lasting habit — every glass helps your 3D tree grow into a living forest.</p>
+      </div>
+
+      <!-- 7. Hero CTA -->
+      <a href="#platforms" class="hero-cta" id="heroCta" data-scroll-section="platforms">
+        <span data-i18n="heroCta">DOWNLOAD</span>
+        <svg viewBox="0 0 34 12" fill="none" aria-hidden="true">
+          <path d="M0 6H32M27 1L32.5 6L27 11" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </a>
+
+      <!-- 8. Bottom prompt -->
+      <button type="button" class="explore" id="exploreBtn">
+        <span data-i18n="explore">EXPLORE MORE</span>
+        <span class="explore-line" aria-hidden="true"></span>
+      </button>
+
+      <!-- 9. Panel -->
+      <section class="panel" id="panel" aria-label="Your Grove">
+        <div class="panel-inner">
+          <h2 class="panel-title" id="panelTitle">
+            <span class="w-thin" data-i18n="panelTitleA">YOUR </span><span class="w-bold"
+              data-i18n="panelTitleB">GROVE</span>
+          </h2>
+
+          <p class="panel-copy" id="panelCopy" data-i18n="panelCopy">
+            Small sips. Steady growth. Waterwoods turns everyday hydration into something tangible, with living trees,
+            streaks, and gentle reminders.
+          </p>
+
+          <a href="#platforms" class="panel-cta" id="panelCta" data-scroll-section="platforms">
+            <span data-i18n="panelCta">GET THE APP</span>
+            <svg viewBox="0 0 30 12" fill="none" aria-hidden="true">
+              <path d="M0 6H28M23 1L28.5 6L23 11" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+          </a>
+
+          <article class="text-card" id="textCard">
+            <h2 data-i18n-html="cardHeading">Why visible progress<br>builds better habits</h2>
+            <p data-i18n="cardBody">Good intentions fade when they stay abstract. Watching your daily water goal grow a
+              tree — and planting it in your Grove — keeps hydration effortless day after day.</p>
+            <a href="#platforms" class="text-card-link" data-scroll-section="platforms" data-i18n="cardLink">Android
+              &amp; iOS →</a>
+          </article>
+
+          <div class="tile tile-l" id="tileL">
+            <img src="./assets/media/Screenshot_20261212_172658_Waterwoods.jpg"
+              alt="Waterwoods living oak tree on a floating island beneath the moon">
+          </div>
+
+          <div class="tile tile-r" id="tileR">
+            <img id="tileRImg" src="./assets/media/1797097508892.jpg" alt="Waterwoods mindful hydration visual">
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 10. Scroll-Linked Bento Flow Sections -->
+  <div id="bentoFlow">
+    <!-- Section 1: THE APP -->
+    <section class="bento-section" id="app" aria-label="The App">
+      <div class="bento-head" data-bento-reveal="head">
+        <h2 class="bento-title">
+          <span class="w-thin" data-i18n="appTitleA">THE </span><span class="w-bold" data-i18n="appTitleB">APP</span>
+        </h2>
+        <p class="bento-lead" data-i18n="appLead">Waterwoods combines effortless water tracking with a living 3D world.
+          Every logged glass nurtures today's tree on its floating island — and once you reach your daily goal, you can
+          capture and plant it into your personal Grove.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card is-dark b-span-5" data-bento-reveal="card">
+          <h3 data-i18n="appCard1Title">A Living 3D Tree Every Day</h3>
+          <p data-i18n="appCard1Body">Watch your tree grow smoothly from a delicate sapling to full bloom as you drink
+            throughout the day, framed by a natural sky that shifts from morning light to dusk.</p>
+        </article>
+
+        <div class="bento-stats b-span-4" data-bento-reveal="card">
+          <div class="bento-stat is-accent">
+            <div class="bento-stat-val">37</div>
+            <div class="bento-stat-label" data-i18n="statSpecies">Unique 3D tree species</div>
+          </div>
+          <div class="bento-stat">
+            <div class="bento-stat-val">100%</div>
+            <div class="bento-stat-label" data-i18n="statOffline">Offline &amp; private on device</div>
+          </div>
+          <div class="bento-stat">
+            <div class="bento-stat-val">8</div>
+            <div class="bento-stat-label" data-i18n="statVessels">Customizable drink vessels</div>
+          </div>
+          <div class="bento-stat is-accent">
+            <div class="bento-stat-val">EN·DE</div>
+            <div class="bento-stat-label" data-i18n="statLang">Two languages &amp; ml / fl oz</div>
+          </div>
+        </div>
+
+        <div class="bento-photo b-span-3 b-row-2" data-bento-reveal="tile" data-tilt="6">
+          <img src="./assets/media/Screenshot_20261212_174427_Waterwoods.jpg"
+            alt="Waterwoods live 3D tree growth screen">
+        </div>
+
+        <article class="bento-card is-light b-span-5" data-bento-reveal="card">
+          <h3 data-i18n="appCard2Title">Private Without Compromise</h3>
+          <p data-i18n="appCard2Body">No account, no cloud sync, no tracking, and no ads. Your hydration history and
+            forest stay exclusively on your device — with full local backup whenever you need it.</p>
+        </article>
+
+        <article class="bento-card is-dark b-span-4" data-bento-reveal="card">
+          <h3 data-i18n="appCard3Title">Designed for Everyday Life</h3>
+          <p data-i18n="appCard3Body">Log a drink in a single tap using your preferred cup, glass, bottle, or carafe in
+            ml or fl oz. Switch between English and German directly in the app anytime.</p>
+        </article>
+
+        <article class="bento-card is-light b-span-12" data-bento-reveal="card">
+          <div class="bento-card-top">
+            <span class="bento-badge" data-i18n="stepsBadge">How It Works</span>
+          </div>
+          <div class="steps-row">
+            <div class="step-item">
+              <span class="step-num">01</span>
+              <strong data-i18n="step1Title">Log in One Tap</strong>
+              <span data-i18n="step1Body">Tap your favorite cup, glass, bottle, or home screen widget whenever you drink.</span>
+            </div>
+            <div class="step-item">
+              <span class="step-num">02</span>
+              <strong data-i18n="step2Title">Watch Your Tree Grow</strong>
+              <span data-i18n="step2Body">Every glass brings today's 3D tree closer to 100% — no complex charts or clutter.</span>
+            </div>
+            <div class="step-item">
+              <span class="step-num">03</span>
+              <strong data-i18n="step3Title">Plant It in Your Grove</strong>
+              <span data-i18n="step3Body">Capture a portrait in the Photo Studio, place it on your island, and unlock new species.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: FEATURES -->
+    <section class="bento-section" id="features" aria-label="Features">
+      <div class="bento-head" data-bento-reveal="head">
+        <h2 class="bento-title">
+          <span class="w-thin" data-i18n="featTitleA">CORE </span><span class="w-bold"
+            data-i18n="featTitleB">FEATURES</span>
+        </h2>
+        <p class="bento-lead" data-i18n="featLead">Thoughtfully crafted around healthy daily habits — clear, motivating,
+          and free from unnecessary noise.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card is-dark b-span-5" data-bento-reveal="card">
+          <div class="bento-card-top">
+            <span class="bento-badge" data-i18n="feat1Badge">17 Core · 20 Exotic</span>
+          </div>
+          <h3 data-i18n="feat1Title">37 Tree Species &amp; Rare Variants</h3>
+          <p data-i18n="feat1Body">Grow 17 familiar trees like Oak, Willow, Maple, Birch, Pine, and Olive, and unlock 20
+            rare collector species — from Sakura and Ginkgo to Baobab and Sequoia — plus 3 special luminous variants.
+          </p>
+        </article>
+
+        <article class="bento-card is-dark b-span-4" data-bento-reveal="card">
+          <div class="bento-card-top">
+            <span class="bento-badge" data-i18n="feat2Badge">Islands · Wildlife</span>
+          </div>
+          <h3 data-i18n="feat2Title">Your Personal 3D Grove</h3>
+          <p data-i18n="feat2Body">Plant completed trees across your Main Grove. Add a woodland pond, watch butterflies
+            drift by, and collect acorns found by your grove's
+            squirrel to unlock new seeds.</p>
+        </article>
+
+        <div class="bento-photo b-span-3 b-row-2" data-bento-reveal="tile" data-tilt="-6">
+          <img src="./assets/media/Screenshot_20261212_184351_Waterwoods.jpg" alt="Waterwoods living 3D Grove island">
+        </div>
+
+        <article class="bento-card is-light b-span-4" data-bento-reveal="card">
+          <div class="bento-card-top">
+            <span class="bento-badge" data-i18n="feat3Badge">360° View</span>
+          </div>
+          <h3 data-i18n="feat3Title">Tree Photo Studio</h3>
+          <p data-i18n="feat3Body">When your tree reaches 100%, rotate it freely to find your favorite angle, capture a
+            clean keepsake portrait, and place it right onto your island.</p>
+        </article>
+
+        <article class="bento-card is-light b-span-5" data-bento-reveal="card">
+          <div class="bento-card-top">
+            <span class="bento-badge" data-i18n="feat4Badge">1-Tap Logging</span>
+          </div>
+          <h3 data-i18n="feat4Title">8 Vessels &amp; Home Screen Widgets</h3>
+          <p data-i18n="feat4Body">Customize Coffee Cup, Small &amp; Large Glass, Tea Cup, Can, Bottle, Sport Bottle,
+            and Carafe, keep 4 favorites at hand, and log water right from your home screen with two widgets.</p>
+        </article>
+
+        <article class="bento-card is-dark b-span-6" data-bento-reveal="card">
+          <div class="bento-card-top">
+            <span class="bento-badge" data-i18n="feat5Badge">Quiet Hours</span>
+          </div>
+          <h3 data-i18n="feat5Title">Gentle Reminders &amp; Evening Saver</h3>
+          <p data-i18n="feat5Body">Choose reminder intervals that fit your day and set quiet hours for uninterrupted
+            rest. A thoughtful evening nudge reminds you if one last glass completes your tree or keeps your streak
+            alive.</p>
+        </article>
+
+        <article class="bento-card is-light b-span-6" data-bento-reveal="card">
+          <div class="bento-card-top">
+            <span class="bento-badge" data-i18n="feat6Badge">CSV · Backup · Report</span>
+          </div>
+          <h3 data-i18n="feat6Title">Export, Reports &amp; Full Backup</h3>
+          <p data-i18n="feat6Body">Export your history as clean spreadsheets (CSV), share a readable summary for 7 days,
+            30 days, or all time, or save and restore a complete backup of your progress and Grove anytime.</p>
+        </article>
+
+        <!-- Screenshot Placeholder: replace with <div class="bento-photo b-span-12"><img src="./assets/media/widget_dock.jpg" ...></div> when screenshot is ready -->
+        <div class="bento-placeholder b-span-12" data-bento-reveal="card">
+          <span class="placeholder-kicker" data-i18n="phWidgetsKicker">Screenshot Placeholder</span>
+          <strong data-i18n="phWidgetsTitle">1-Tap Vessel Dock &amp; Home Screen Widgets</strong>
+          <span data-i18n="phWidgetsBody">Space reserved for a clean screenshot of the quick-access drink dock and Android home screen widgets.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: ANDROID & IOS -->
+    <section class="bento-section" id="platforms" aria-label="Android and iOS">
+      <div class="bento-head" data-bento-reveal="head">
+        <h2 class="bento-title">
+          <span class="w-thin">ANDROID &amp; </span><span class="w-bold">IOS</span>
+        </h2>
+        <p class="bento-lead" data-i18n="platLead">Waterwoods is ready for Android today — and we are actively bringing
+          the same experience to iOS.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card is-dark b-span-6" data-bento-reveal="card">
+          <div class="bento-card-top">
+            <span class="bento-badge" data-i18n="platAndroidBadge">Available · Android 11+</span>
+          </div>
+          <h3>Android</h3>
+          <p data-i18n="platAndroidBody">Full experience ready on Android smartphones and tablets — smooth, responsive,
+            and completely offline.</p>
+          <ul class="bento-list">
+            <li data-i18n="platAndroidLi1">Interactive 3D tree growth and personal Grove</li>
+            <li data-i18n="platAndroidLi2">Two Home Screen Widgets for instant 1-tap logging</li>
+            <li data-i18n="platAndroidLi3">Flexible reminders with quiet hours &amp; evening streak saver</li>
+            <li data-i18n="platAndroidLi4">100% private local storage — works completely without internet</li>
+          </ul>
+          <div class="plat-actions">
+            <a href="#platforms" class="store-btn is-primary" aria-disabled="true">
+              <svg width="15" height="16" viewBox="0 0 15 16" fill="none" aria-hidden="true">
+                <path d="M1.2 1.2C1.05 1.38 1 1.66 1 2.02V13.98C1 14.34 1.05 14.62 1.2 14.8L8.4 8L1.2 1.2Z" fill="currentColor"/>
+                <path d="M10.9 10.4L8.4 8L10.9 5.6L13.7 7.18C14.43 7.59 14.43 8.41 13.7 8.82L10.9 10.4Z" fill="currentColor"/>
+                <path d="M10.9 10.4L8.4 8L1.5 14.9C1.82 15.05 2.25 14.98 2.74 14.7L10.9 10.4Z" fill="currentColor" opacity=".82"/>
+                <path d="M10.9 5.6L2.74 1.3C2.25 1.02 1.82 0.95 1.5 1.1L8.4 8L10.9 5.6Z" fill="currentColor" opacity=".82"/>
+              </svg>
+              <span data-i18n="androidStoreCta">Google Play</span>
+            </a>
+            <span class="store-note" data-i18n="androidStoreNote">Store link coming at launch</span>
+          </div>
+        </article>
+
+        <article class="bento-card is-light b-span-6" data-bento-reveal="card">
+          <div class="bento-card-top">
+            <span class="bento-badge" data-i18n="platIosBadge">In Development</span>
+          </div>
+          <h3>iOS</h3>
+          <p data-i18n="platIosBody">The iOS version is currently in active development, built to deliver the exact same
+            look, feel, and privacy standards.</p>
+          <ul class="bento-list">
+            <li data-i18n="platIosLi1">Identical 37 tree species, Grove islands &amp; Photo Studio</li>
+            <li data-i18n="platIosLi2">Same offline-first privacy with no account or cloud required</li>
+            <li data-i18n="platIosLi3">Tailored for smooth 3D visuals on iPhone &amp; iPad</li>
+            <li data-i18n="platIosLi4">Planned with native iOS Home Screen Widgets &amp; subtle notifications</li>
+          </ul>
+          <div class="plat-actions">
+            <a href="mailto:contact@jetcore.de?subject=Waterwoods%20iOS%20Release" class="store-btn is-secondary">
+              <span data-i18n="iosNotifyCta">Request iOS launch update →</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="bento-card is-dark b-span-12" data-bento-reveal="card">
+          <div class="bento-card-top">
+            <span class="bento-badge" data-i18n="roadmapTitle">Current Status</span>
+          </div>
+          <div class="bento-roadmap-steps">
+            <div class="roadmap-step">
+              <strong data-i18n="rmPhase1Tag">Foundation · Ready</strong>
+              <span data-i18n="rmPhase1Text">3D tree growth, daily goals &amp; streaks</span>
+            </div>
+            <div class="roadmap-step">
+              <strong data-i18n="rmPhase2Tag">Grove &amp; Studio · Ready</strong>
+              <span data-i18n="rmPhase2Text">37 species, 2 islands &amp; Photo Studio</span>
+            </div>
+            <div class="roadmap-step">
+              <strong data-i18n="rmPhase3Tag">Android · Ready</strong>
+              <span data-i18n="rmPhase3Text">Widgets, reminders &amp; full backup</span>
+            </div>
+            <div class="roadmap-step is-wip">
+              <strong data-i18n="rmPhase4Tag">iOS · In Progress</strong>
+              <span data-i18n="rmPhase4Text">3D adaptation, iOS widgets &amp; release prep</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer" aria-label="Legal and contact">
+      <div class="footer-brand">
+        <span>© Waterwoods · </span>
+        <a href="../jetcore/index.html">JetCore</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../jetcore/impressum.html" data-i18n="footerImprint">Imprint</a>
+        <a href="../jetcore/datenschutz.html#wassertracker" data-i18n="footerPrivacy">Privacy Policy</a>
+        <a href="mailto:support@jetcore.de" data-i18n="footerSupport">Support</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="./assets/js/lenis.min.js"></script>
+  <script>
+    (() => {
+      const COPY = {
+        en: {
+          title: 'Waterwoods — Healthy hydration, grown into a living forest',
+          loaderCaption: 'Healthy hydration, one glass at a time.',
+          navApp: 'THE APP',
+          navFeatures: 'FEATURES',
+          navPlatforms: 'ANDROID & IOS',
+          drawerDownload: 'DOWNLOAD →',
+          noteTitle: 'Healthy hydration, made visible',
+          noteSub: 'Personal daily goals, gentle reminders,<br>and a living 3D tree.',
+          badgeKicker: 'EFSA · DGE',
+          badgeValue: '1.5–2.5 L',
+          badgeTitle: 'Guided by health science',
+          badgeSub: 'Recommended minimum daily intake for adults. Adaptable to your personal routine.',
+          heroBody: 'Regular hydration supports focus, energy, and well-being. Waterwoods turns your daily water goal into a lasting habit — every glass helps your 3D tree grow into a living forest.',
+          heroCta: 'DOWNLOAD',
+          explore: 'EXPLORE MORE',
+          panelTitleA: 'YOUR ',
+          panelTitleB: 'GROVE',
+          panelCopy: 'Small habits make a lasting difference. Waterwoods makes healthy hydration visible — with living 3D trees, daily streaks, and reminders that respect your quiet hours.',
+          panelCta: 'GET THE APP',
+          cardHeading: 'Why visible progress<br>builds better habits',
+          cardBody: 'Good intentions fade when they stay abstract. Watching your daily water goal grow a tree — and planting it in your Grove — keeps hydration effortless day after day.',
+          cardLink: 'Android & iOS →',
+          appTitleA: 'THE ',
+          appTitleB: 'APP',
+          appLead: "Waterwoods combines effortless water tracking with a living 3D world. Every logged glass nurtures today's tree on its floating island — and once you reach your daily goal, you can capture and plant it into your personal Grove.",
+          statSpecies: 'Unique 3D tree species',
+          statOffline: 'Offline & private on device',
+          statVessels: 'Customizable drink vessels',
+          statLang: 'Two languages & ml / fl oz',
+          appCard1Title: 'A Living 3D Tree Every Day',
+          appCard1Body: 'Watch your tree grow smoothly from a delicate sapling to full bloom as you drink throughout the day, framed by a natural sky that shifts from morning light to dusk.',
+          appCard2Title: 'Private Without Compromise',
+          appCard2Body: 'No account, no cloud sync, no tracking, and no ads. Your hydration history and forest stay exclusively on your device — with full local backup whenever you need it.',
+          appCard3Title: 'Designed for Everyday Life',
+          appCard3Body: 'Log a drink in a single tap using your preferred cup, glass, bottle, or carafe in ml or fl oz. Switch between English and German directly in the app anytime.',
+          stepsBadge: 'How It Works',
+          step1Title: 'Log in One Tap',
+          step1Body: 'Tap your favorite cup, glass, bottle, or home screen widget whenever you drink.',
+          step2Title: 'Watch Your Tree Grow',
+          step2Body: "Every glass brings today's 3D tree closer to 100% — no complex charts or clutter.",
+          step3Title: 'Plant It in Your Grove',
+          step3Body: 'Capture a portrait in the Photo Studio, place it on your island, and unlock new species.',
+          featTitleA: 'CORE ',
+          featTitleB: 'FEATURES',
+          featLead: 'Thoughtfully crafted around healthy daily habits — clear, motivating, and free from unnecessary noise.',
+          feat1Title: '37 Tree Species & Rare Variants',
+          feat1Badge: '17 Core · 20 Exotic',
+          feat1Body: 'Grow 17 familiar trees like Oak, Willow, Maple, Birch, Pine, and Olive, and unlock 20 rare collector species — from Sakura and Ginkgo to Baobab and Sequoia — plus 3 special luminous variants.',
+          feat2Title: 'Your Personal 3D Grove',
+          feat2Badge: '2 Islands · Wildlife',
+          feat2Body: "Plant completed trees across your Main Grove and an unlockable Sunlit Clearing you can name yourself. Add a woodland pond, watch butterflies drift by, and collect acorns found by your grove's squirrel to unlock new seeds.",
+          feat3Title: 'Tree Photo Studio',
+          feat3Badge: '360° View',
+          feat3Body: 'When your tree reaches 100%, rotate it freely to find your favorite angle, capture a clean keepsake portrait, and place it right onto your island.',
+          feat4Title: '8 Vessels & Home Screen Widgets',
+          feat4Badge: '1-Tap Logging',
+          feat4Body: 'Customize Coffee Cup, Small & Large Glass, Tea Cup, Can, Bottle, Sport Bottle, and Carafe, keep 4 favorites at hand, and log water right from your home screen with two widgets.',
+          feat5Title: 'Gentle Reminders & Evening Saver',
+          feat5Badge: 'Quiet Hours',
+          feat5Body: 'Choose reminder intervals that fit your day and set quiet hours for uninterrupted rest. A thoughtful evening nudge reminds you if one last glass completes your tree or keeps your streak alive.',
+          feat6Title: 'Export, Reports & Full Backup',
+          feat6Badge: 'CSV · Backup · Report',
+          feat6Body: 'Export your history as clean spreadsheets (CSV), share a readable summary for 7 days, 30 days, or all time, or save and restore a complete backup of your progress and Grove anytime.',
+          phWidgetsKicker: 'Screenshot Placeholder',
+          phWidgetsTitle: '1-Tap Vessel Dock & Home Screen Widgets',
+          phWidgetsBody: 'Space reserved for a clean screenshot of the quick-access drink dock and Android home screen widgets.',
+          platLead: 'Waterwoods is ready for Android today — and we are actively bringing the same experience to iOS.',
+          platAndroidBadge: 'Available · Android 11+',
+          platAndroidBody: 'Full experience ready on Android smartphones and tablets — smooth, responsive, and completely offline.',
+          platAndroidLi1: 'Interactive 3D tree growth and personal Grove',
+          platAndroidLi2: 'Two Home Screen Widgets for instant 1-tap logging',
+          platAndroidLi3: 'Flexible reminders with quiet hours & evening streak saver',
+          platAndroidLi4: '100% private local storage — works completely without internet',
+          platIosBadge: 'In Development',
+          platIosBody: 'The iOS version is currently in active development, built to deliver the exact same look, feel, and privacy standards.',
+          platIosLi1: 'Identical 37 tree species, Grove islands & Photo Studio',
+          platIosLi2: 'Same offline-first privacy with no account or cloud required',
+          platIosLi3: 'Tailored for smooth 3D visuals on iPhone & iPad',
+          platIosLi4: 'Planned with native iOS Home Screen Widgets & gentle notifications',
+          roadmapTitle: 'Current Status',
+          rmPhase1Tag: 'Foundation · Ready',
+          rmPhase1Text: '3D tree growth, daily goals & streaks',
+          rmPhase2Tag: 'Grove & Studio · Ready',
+          rmPhase2Text: '37 species, 2 islands & Photo Studio',
+          rmPhase3Tag: 'Android · Ready',
+          rmPhase3Text: 'Widgets, reminders & full backup',
+          rmPhase4Tag: 'iOS · In Progress',
+          rmPhase4Text: '3D adaptation, iOS widgets & release prep',
+          androidStoreCta: 'Google Play',
+          androidStoreNote: 'Store link coming at launch',
+          iosNotifyCta: 'Request iOS launch update →',
+          footerImprint: 'Imprint',
+          footerPrivacy: 'Privacy Policy',
+          footerSupport: 'Support'
+        },
+        de: {
+          title: 'Waterwoods — Gesund trinken, sichtbar gewachsen',
+          loaderCaption: 'Gesund trinken — Glas für Glas.',
+          navApp: 'DIE APP',
+          navFeatures: 'FUNKTIONEN',
+          navPlatforms: 'ANDROID & IOS',
+          drawerDownload: 'LADEN →',
+          noteTitle: 'Gesund trinken, sichtbar gemacht',
+          noteSub: 'Persönliche Tagesziele, sanfte Erinnerungen<br>und ein lebendiger 3D-Baum.',
+          badgeKicker: 'DGE · EFSA',
+          badgeValue: '1,5–2,5 L',
+          badgeTitle: 'Gesund durch den Tag',
+          badgeSub: 'Empfohlene Mindestmenge für Erwachsene. Individuell an deinen Alltag anpassbar.',
+          heroBody: 'Ausreichend Wasser stärkt Konzentration, Energie und Wohlbefinden. Waterwoods macht dein tägliches Trinkziel zu einer Gewohnheit — jedes Glas lässt deinen 3D-Baum wachsen.',
+          heroCta: 'INSTALLIEREN',
+          explore: 'MEHR ENTDECKEN',
+          panelTitleA: 'DEIN ',
+          panelTitleB: 'HAIN',
+          panelCopy: 'Kleine Gewohnheiten machen langfristig den Unterschied. Waterwoods macht gesundes Trinken sichtbar — mit lebendigen 3D-Bäumen, Serien und smarten Erinnerungen.',
+          panelCta: 'APP HOLEN',
+          cardHeading: 'Warum sichtbarer Fortschritt<br>Gewohnheiten stärkt',
+          cardBody: 'Gute Vorsätze bleiben eher bestehen, wenn man den Fortschritt sieht. Jedes erreichte Tagesziel lässt deinen Baum reifen und deinen persönlichen Hain weiter wachsen.',
+          cardLink: 'Android & iOS →',
+          appTitleA: 'DIE ',
+          appTitleB: 'APP',
+          appLead: 'Waterwoods verbindet müheloses Trink-Tracking mit einer lebendigen 3D-Welt. Jedes eingetragene Glas lässt deinen heutigen Baum wachsen — ist dein Tagesziel erreicht, pflanzt du ihn in deinen persönlichen Hain.',
+          statSpecies: 'Einzigartige 3D-Baumarten',
+          statOffline: 'Offline & privat auf dem Gerät',
+          statVessels: 'Anpassbare Trinkgefäße',
+          statLang: 'Deutsch & Englisch · ml / fl oz',
+          appCard1Title: 'Jeden Tag ein lebendiger 3D-Baum',
+          appCard1Body: 'Verfolge, wie dein Baum im Laufe des Tages vom zarten Setzling bis zur vollen Krone heranwächst — begleitet von einer natürlichen Lichtstimmung von morgens bis abends.',
+          appCard2Title: 'Datenschutz ohne Kompromisse',
+          appCard2Body: 'Kein Konto, keine Cloud, kein Tracking und keine Werbung. Dein Trinkverlauf und dein Hain bleiben ausschließlich auf deinem Gerät — inkl. lokalem Backup auf Wunsch.',
+          appCard3Title: 'Gemacht für deinen Alltag',
+          appCard3Body: 'Trage jedes Getränk mit einem Tipp ein — mit deiner gewohnten Tasse, deinem Glas, deiner Flasche oder Karaffe in ml oder fl oz. Sprache jederzeit direkt in der App wechselbar.',
+          stepsBadge: 'So einfach funktioniert’s',
+          step1Title: 'Mit einem Tipp eintragen',
+          step1Body: 'Tippe auf dein Glas, deine Flasche oder das Homescreen-Widget, sobald du etwas trinkst.',
+          step2Title: 'Dein Baum wächst mit',
+          step2Body: 'Jedes Glas bringt deinen 3D-Baum näher an 100 % — ganz ohne überladene Diagramme.',
+          step3Title: 'In deinen Hain pflanzen',
+          step3Body: 'Im Fotostudio festhalten, auf deiner Insel platzieren und neue Baumarten entdecken.',
+          featTitleA: 'ALLE ',
+          featTitleB: 'FUNKTIONEN',
+          featLead: 'Durchdacht für gesunde Alltagsgewohnheiten — klar, motivierend und frei von unnötiger Ablenkung.',
+          feat1Title: '37 Baumarten & Seltene Varianten',
+          feat1Badge: '17 Basis · 20 Exoten',
+          feat1Body: 'Ziehe 17 vertraute Arten wie Eiche, Weide, Ahorn, Birke, Kiefer oder Olive groß und entdecke 20 seltene Sammler-Arten — von Sakura und Ginkgo bis Baobab und Mammutbaum — sowie 3 besondere Leucht-Varianten.',
+          feat2Title: 'Dein persönlicher 3D-Hain',
+          feat2Badge: 'Insel · Tierwelt',
+          feat2Body: 'Pflanze ausgewachsene Bäume auf deinem Hain. Ergänze einen Waldteich, beobachte Schmetterlinge und sammle Eicheln für neue Samenkapseln.',
+          feat3Title: 'Baum-Fotostudio',
+          feat3Badge: '360°-Ansicht',
+          feat3Body: 'Sobald dein Baum 100 % erreicht hat, drehst du ihn frei in deine Lieblingsperspektive, hältst ihn als Porträt fest und setzt ihn direkt an seinen Platz im Hain.',
+          feat4Title: '8 Gefäße & Homescreen-Widgets',
+          feat4Badge: '1-Tap-Erfassung',
+          feat4Body: 'Passe Tassen, Gläser, Dose, Flaschen und Karaffe an deine echten Gefäße an, lege 4 Favoriten griffbereit ab und erfasse Wasser direkt über zwei Homescreen-Widgets.',
+          feat5Title: 'Sanfte Erinnerungen & Ruhezeit',
+          feat5Badge: 'Ruhezeit',
+          feat5Body: 'Wähle passende Erinnerungsintervalle und feste Ruhezeiten für ungestörte Erholung. Ein dezenter Abend-Hinweis meldet sich, wenn ein letztes Glas dein Tagesziel oder deine Serie sichert.',
+          feat6Title: 'Export, Berichte & Komplett-Backup',
+          feat6Badge: 'CSV · Backup · Bericht',
+          feat6Body: 'Exportiere deinen Verlauf als übersichtliche Tabelle (CSV), teile einen kompakten Bericht für 7 Tage, 30 Tage oder gesamt oder sichere und übertrage deinen gesamten Fortschritt per Backup.',
+          phWidgetsKicker: 'Screenshot-Platzhalter',
+          phWidgetsTitle: '1-Tap-Trink-Dock & Homescreen-Widgets',
+          phWidgetsBody: 'Platzhalter für einen App-Screenshot des Schnellzugriff-Docks und der Android-Homescreen-Widgets.',
+          platLead: 'Waterwoods ist bereits für Android bereit — und wir bringen genau dieses Erlebnis aktuell auch auf iOS.',
+          platAndroidBadge: 'Verfügbar · Ab Android 11',
+          platAndroidBody: 'Das volle Erlebnis für Android-Smartphones und -Tablets — flüssig, aufgeräumt und komplett offline nutzbar.',
+          platAndroidLi1: 'Interaktives 3D-Baumwachstum und dein persönlicher Hain',
+          platAndroidLi2: 'Zwei Homescreen-Widgets für schnelles Eintragen mit einem Tipp',
+          platAndroidLi3: 'Flexible Erinnerungen mit Ruhezeit & Abend-Hinweis',
+          platAndroidLi4: '100 % lokal & privat — funktioniert vollständig ohne Internet',
+          platIosBadge: 'In Entwicklung',
+          platIosBody: 'Die iOS-Version befindet sich aktuell in aktiver Entwicklung — mit exakt demselben Design, Funktionsumfang und Datenschutz.',
+          platIosLi1: 'Alle 37 Baumarten, Hain-Inseln & das Baum-Fotostudio',
+          platIosLi2: 'Gleicher Offline-Datenschutz ohne Konto und ohne Cloud',
+          platIosLi3: 'Optimiert für flüssige 3D-Darstellung auf iPhone & iPad',
+          platIosLi4: 'Geplant mit nativen iOS-Homescreen-Widgets & dezenten Mitteilungen',
+          roadmapTitle: 'Aktueller Stand',
+          rmPhase1Tag: 'Basis · Fertig',
+          rmPhase1Text: '3D-Baumwachstum, Tagesziele & Serien',
+          rmPhase2Tag: 'Hain & Studio · Fertig',
+          rmPhase2Text: '37 Baumarten, 2 Inseln & Fotostudio',
+          rmPhase3Tag: 'Android · Bereit',
+          rmPhase3Text: 'Widgets, Erinnerungen & Backup',
+          rmPhase4Tag: 'iOS · In Arbeit',
+          rmPhase4Text: '3D-Anpassung, iOS-Widgets & Release',
+          androidStoreCta: 'Google Play',
+          androidStoreNote: 'Store-Link folgt zum Launch',
+          iosNotifyCta: 'iOS-Start-Info anfragen →',
+          footerImprint: 'Impressum',
+          footerPrivacy: 'Datenschutz',
+          footerSupport: 'Support'
+        }
+      };
+
+      const root = document.documentElement;
+      const heroWrap = document.getElementById('heroWrap');
+      const stageEl = document.getElementById('stage');
+      const bentoFlowEl = document.getElementById('bentoFlow');
+      const navEl = document.getElementById('nav');
+      const loaderGlow = document.getElementById('loaderGlow');
+      const loaderCaption = document.getElementById('loaderCaption');
+      const vidLayer = document.getElementById('vidLayer');
+      const heroVideo = document.getElementById('heroVideo');
+      const heroSide = document.getElementById('heroSide');
+      const titleBlock = document.getElementById('titleBlock');
+      const heroCta = document.getElementById('heroCta');
+      const exploreBtn = document.getElementById('exploreBtn');
+      const panel = document.getElementById('panel');
+      const panelTitle = document.getElementById('panelTitle');
+      const panelCopy = document.getElementById('panelCopy');
+      const panelCta = document.getElementById('panelCta');
+      const textCard = document.getElementById('textCard');
+      const tileL = document.getElementById('tileL');
+      const tileR = document.getElementById('tileR');
+      const tileRImg = document.getElementById('tileRImg');
+      const photoCard = document.getElementById('photoCard');
+      const menuBtn = document.getElementById('menuBtn');
+      const navDrawer = document.getElementById('navDrawer');
+      const navSectionLinks = Array.from(document.querySelectorAll('.nav-links [data-scroll-section]'));
+      const bentoSections = ['app', 'features', 'platforms']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const bentoReveals = Array.from(document.querySelectorAll('[data-bento-reveal]'));
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+
+      // Helpers
+      const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      const mixRgb = (c1, c2, t) => {
+        const r = Math.round(lerp(c1[0], c2[0], t));
+        const g = Math.round(lerp(c1[1], c2[1], t));
+        const b = Math.round(lerp(c1[2], c2[2], t));
+        return `rgb(${r}, ${g}, ${b})`;
+      };
+
+      const INK = [11, 31, 36];
+      const WHITE = [255, 255, 255];
+
+      // State
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let isPortrait = vw <= vh;
+      let u = isPortrait ? Math.min(vw / 390, vh / 844) : Math.min(vw / 1440, vh / 900);
+      let maxScroll = 0.91 * vh;
+      let scrollP = 0;
+
+      // Opening animation state
+      const HOLD_MS = 750;
+      const GROW_MS = 1250;
+      const UI_MS = 600;
+      let animStart = null;
+      let growProgress = reducedMotion ? 1 : 0;
+      let uiProgress = reducedMotion ? 1 : 0;
+      let videoStarted = false;
+
+      function syncMetrics(force = false) {
+        const nextVw = window.innerWidth;
+        // On mobile browsers, scrolling hides/shows the URL bar and fires resize with height-only changes.
+        // Ignoring height-only resizes prevents the hero text and panel from jumping downward on first scroll.
+        if (!force && isCoarsePointer && Math.abs(nextVw - vw) < 2) return;
+
+        vw = nextVw;
+        vh = (stageEl && stageEl.clientHeight) ? stageEl.clientHeight : window.innerHeight;
+        isPortrait = vw <= vh;
+        u = isPortrait ? Math.min(vw / 390, vh / 844) : Math.min(vw / 1440, vh / 900);
+        maxScroll = 0.91 * vh;
+        heroWrap.style.height = `${Math.round(vh + maxScroll)}px`;
+      }
+
+      function startVideoOnce() {
+        if (videoStarted || reducedMotion) return;
+        videoStarted = true;
+        const playPromise = heroVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => { });
+        }
+      }
+
+      // Hold final frame cleanly on end
+      heroVideo.addEventListener('ended', () => {
+        heroVideo.pause();
+      });
+
+      function renderOpening(grow, ui) {
+        root.style.setProperty('--grow', grow.toFixed(4));
+
+        // Clip-path of .vid from portrait tile -> full bleed
+        const startT = isPortrait ? 34 : 33;
+        const startR = isPortrait ? 24 : 41.5;
+        const startB = isPortrait ? 24 : 25.5;
+        const startL = isPortrait ? 24 : 41.5;
+        const startRad = 18 * u;
+
+        const ct = lerp(startT, 0, grow);
+        const cr = lerp(startR, 0, grow);
+        const cb = lerp(startB, 0, grow);
+        const cl = lerp(startL, 0, grow);
+        const cr0 = lerp(startRad, 0, grow);
+
+        vidLayer.style.setProperty('--ct', `${ct.toFixed(3)}%`);
+        vidLayer.style.setProperty('--cr', `${cr.toFixed(3)}%`);
+        vidLayer.style.setProperty('--cb', `${cb.toFixed(3)}%`);
+        vidLayer.style.setProperty('--cl', `${cl.toFixed(3)}%`);
+        vidLayer.style.setProperty('--cr0', `${cr0.toFixed(2)}px`);
+
+        // Loader glow & caption fade out during early grow
+        const loaderAlpha = 1 - clamp01(grow * 1.9);
+        loaderGlow.style.opacity = loaderAlpha.toFixed(3);
+        loaderCaption.style.opacity = loaderAlpha.toFixed(3);
+
+        // Nav & Explore colour: ink -> white during hero grow, then back to ink over mist bento flow
+        const colorT = clamp01((grow - 0.15) / 0.65);
+        const navLightT = colorT * (1 - navMistT);
+        root.style.setProperty('--navc', mixRgb(INK, WHITE, navLightT));
+        root.style.setProperty('--nav-bg', (navMistT * 0.9).toFixed(3));
+
+        // Shared title block: loader slot (centred, top 10.6%) -> hero slot
+        const tbWidth = titleBlock.offsetWidth || (isPortrait ? 350 * u : 400 * u);
+        const startX = (vw - tbWidth) / 2;
+        const startY = 0.106 * vh;
+
+        const endX = isPortrait ? 20 * u : 0.675 * vw;
+        const endY = isPortrait ? 0.50 * vh : 0.352 * vh;
+
+        const curX = lerp(startX, endX, grow);
+        const curY = lerp(startY, endY, grow);
+        const textAlignT = grow;
+
+        titleBlock.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
+        titleBlock.style.color = mixRgb(INK, WHITE, colorT);
+        titleBlock.style.textAlign = textAlignT < 0.35 ? 'center' : 'left';
+
+        // Hero side UI & CTA fade/rise in
+        const uiY = lerp(14 * u, 0, ui);
+        heroSide.style.opacity = ui.toFixed(3);
+        heroSide.style.transform = `translate3d(0, ${uiY.toFixed(2)}px, 0)`;
+
+        heroCta.style.opacity = ui.toFixed(3);
+        heroCta.style.transform = `translate3d(0, ${uiY.toFixed(2)}px, 0)`;
+        heroCta.style.pointerEvents = ui > 0.5 ? 'auto' : 'none';
+      }
+
+      function renderScroll(p) {
+        // Panel rises from 100vh -> 9vh (covering bottom 37.5% at p ≈ 0.412)
+        const panelY = lerp(vh, 0.09 * vh, p);
+        panel.style.transform = `translate3d(0, ${panelY.toFixed(2)}px, 0)`;
+
+        // Explore prompt fades out on first scroll
+        const exploreAlpha = (1 - clamp01(p / 0.14)) * (0.35 + 0.65 * growProgress);
+        exploreBtn.style.opacity = exploreAlpha.toFixed(3);
+        exploreBtn.style.pointerEvents = exploreAlpha > 0.15 ? 'auto' : 'none';
+
+        // Two-phase panel choreography:
+        // Phase A (p: 0 -> 0.41): panel peeks over bottom 37.5% of hero; tilted tiles appear
+        // Phase B (p: 0.41 -> 1.0): panel takes over; tiles grow & straighten into editorial grid
+        const t2 = easeInOutCubic(clamp01((p - 0.32) / 0.68));
+
+        if (!isPortrait) {
+          // Desktop editorial layout inside 91vh panel
+          const titleScale = lerp(0.86, 1, t2);
+          panelTitle.style.transform = `scale(${titleScale.toFixed(4)})`;
+
+          const copyY = lerp(16 * u, 0, t2);
+          panelCopy.style.transform = `translate3d(0, ${copyY.toFixed(2)}px, 0)`;
+          panelCta.style.transform = `translate3d(0, ${copyY.toFixed(2)}px, 0)`;
+
+          // Text card rises gently into lower-left grid cell
+          const cardAlpha = clamp01((p - 0.36) / 0.32);
+          const cardY = lerp(42 * u, 0, t2);
+          textCard.style.opacity = cardAlpha.toFixed(3);
+          textCard.style.transform = `translate3d(0, ${cardY.toFixed(2)}px, 0)`;
+
+          // Panel dimensions for right-side editorial grid
+          const panelH = 0.91 * vh;
+          const padR = 48 * u;
+          const gap = 24 * u;
+          const gridLeft = 516 * u;
+          const availW = Math.max(320, vw - gridLeft - padR);
+          const colW = (availW - gap) / 2;
+
+          // Final straight grid geometry (aligned with panel title top & text card bottom)
+          const finalTop = 52 * u;
+          const finalH = Math.min(714 * u, panelH - 96 * u);
+          const finalLX = gridLeft;
+          const finalRX = gridLeft + colW + gap;
+
+          // Peek tilted geometry (visible in the bottom 37.5% panel state)
+          const peekW = colW * 0.68;
+          const peekH = finalH * 0.56;
+          const peekLX = gridLeft + colW * 0.18;
+          const peekLY = 46 * u;
+          const peekRX = finalRX + colW * 0.14;
+          const peekRY = 72 * u;
+
+          const lW = lerp(peekW, colW, t2);
+          const lH = lerp(peekH, finalH, t2);
+          const lX = lerp(peekLX, finalLX, t2);
+          const lY = lerp(peekLY, finalTop, t2);
+          const lRot = lerp(-7.5, 0, t2);
+
+          tileL.style.width = `${lW.toFixed(2)}px`;
+          tileL.style.height = `${lH.toFixed(2)}px`;
+          tileL.style.transform = `translate3d(${lX.toFixed(2)}px, ${lY.toFixed(2)}px, 0) rotate(${lRot.toFixed(3)}deg)`;
+
+          const rW = lerp(peekW, colW, t2);
+          const rH = lerp(peekH, finalH, t2);
+          const rX = lerp(peekRX, finalRX, t2);
+          const rY = lerp(peekRY, finalTop, t2);
+          const rRot = lerp(6.5, 0, t2);
+
+          tileR.style.width = `${rW.toFixed(2)}px`;
+          tileR.style.height = `${rH.toFixed(2)}px`;
+          tileR.style.transform = `translate3d(${rX.toFixed(2)}px, ${rY.toFixed(2)}px, 0) rotate(${rRot.toFixed(3)}deg)`;
+
+          if (bentoFlowEl) bentoFlowEl.style.marginTop = '';
+        } else {
+          // Portrait responsive layout inside 91vh panel
+          const titleScale = lerp(0.92, 1, t2);
+          panelTitle.style.transform = `scale(${titleScale.toFixed(4)})`;
+          panelCopy.style.transform = 'none';
+          panelCta.style.transform = 'none';
+
+          const cardAlpha = clamp01((p - 0.25) / 0.35);
+          const cardY = lerp(24 * u, 0, t2);
+          textCard.style.opacity = cardAlpha.toFixed(3);
+          textCard.style.transform = `translate3d(0, ${cardY.toFixed(2)}px, 0)`;
+
+          const panelH = 0.91 * vh;
+          const padX = 20 * u;
+          const gap = 14 * u;
+          const colW = (vw - padX * 2 - gap) / 2;
+          const cardBottom = textCard.offsetTop + textCard.offsetHeight;
+          const finalTop = cardBottom > 0 ? cardBottom + 18 * u : 476 * u;
+          // Preserve natural 4:5 portrait aspect ratio for both tiles
+          const finalH = Math.max(120 * u, Math.min(colW * 1.25, panelH - finalTop - 16 * u));
+
+          // Trim unused empty space below the 4:5 tiles so #app follows cleanly
+          if (bentoFlowEl) {
+            const contentBottom = finalTop + finalH + 18 * u;
+            const unusedBottom = Math.max(0, panelH - contentBottom);
+            bentoFlowEl.style.marginTop = unusedBottom > 4 ? `${-Math.round(unusedBottom)}px` : '';
+          }
+
+          const lW = lerp(colW * 0.84, colW, t2);
+          const lH = lerp(finalH * 0.82, finalH, t2);
+          const lX = lerp(padX + 10 * u, padX, t2);
+          const lY = lerp(finalTop + 24 * u, finalTop, t2);
+          const lRot = lerp(-5.5, 0, t2);
+
+          tileL.style.width = `${lW.toFixed(2)}px`;
+          tileL.style.height = `${lH.toFixed(2)}px`;
+          tileL.style.transform = `translate3d(${lX.toFixed(2)}px, ${lY.toFixed(2)}px, 0) rotate(${lRot.toFixed(3)}deg)`;
+
+          const rW = lerp(colW * 0.84, colW, t2);
+          const rH = lerp(finalH * 0.82, finalH, t2);
+          const rX = lerp(padX + colW + gap - 4 * u, padX + colW + gap, t2);
+          const rY = lerp(finalTop + 34 * u, finalTop, t2);
+          const rRot = lerp(5.5, 0, t2);
+
+          tileR.style.width = `${rW.toFixed(2)}px`;
+          tileR.style.height = `${rH.toFixed(2)}px`;
+          tileR.style.transform = `translate3d(${rX.toFixed(2)}px, ${rY.toFixed(2)}px, 0) rotate(${rRot.toFixed(3)}deg)`;
+        }
+      }
+
+      let navMistT = 0;
+
+      function renderBentoFlow(sy) {
+        // Transition nav from white/transparent over dark hero strip to ink/frosted-mist over bento flow
+        navMistT = clamp01((sy - maxScroll - 0.01 * vh) / (0.10 * vh));
+
+        // Scroll-linked bento reveal effects (scale/rise/fade & tilted-to-straighten tiles)
+        for (let i = 0; i < bentoReveals.length; i++) {
+          const el = bentoReveals[i];
+          if (reducedMotion) {
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+            continue;
+          }
+          const rect = el.getBoundingClientRect();
+          const raw = clamp01((vh * 0.96 - rect.top) / (vh * 0.42));
+          const t = easeOutCubic(raw);
+          const kind = el.getAttribute('data-bento-reveal');
+
+          if (kind === 'head') {
+            const sc = lerp(0.92, 1, t);
+            const dy = lerp(22 * u, 0, t);
+            el.style.opacity = clamp01(t * 1.25).toFixed(3);
+            el.style.transform = `translate3d(0, ${dy.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+          } else if (kind === 'tile') {
+            const tilt = parseFloat(el.getAttribute('data-tilt')) || 6;
+            const rot = lerp(tilt, 0, t);
+            const sc = lerp(0.92, 1, t);
+            const dy = lerp(44 * u, 0, t);
+            el.style.opacity = clamp01(t * 1.2).toFixed(3);
+            el.style.transform = `translate3d(0, ${dy.toFixed(2)}px, 0) scale(${sc.toFixed(4)}) rotate(${rot.toFixed(3)}deg)`;
+          } else {
+            const dy = lerp(42 * u, 0, t);
+            const sc = lerp(0.965, 1, t);
+            el.style.opacity = clamp01(t * 1.25).toFixed(3);
+            el.style.transform = `translate3d(0, ${dy.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+          }
+        }
+
+        // Highlight active top nav link while scrolling through bento sections
+        const navH = navEl ? navEl.offsetHeight : 72 * u;
+        let activeId = null;
+        for (let i = 0; i < bentoSections.length; i++) {
+          const sec = bentoSections[i];
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= navH + vh * 0.32 && rect.bottom > navH + vh * 0.15) {
+            activeId = sec.id;
+          }
+        }
+        navSectionLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('data-scroll-section') === activeId);
+        });
+      }
+
+      // Lenis smooth scrolling on fine-pointer desktop (native touch scrolling on mobile avoids URL-bar jumps)
+      let lenis = null;
+      if (!reducedMotion && !isCoarsePointer && typeof window.Lenis === 'function') {
+        lenis = new window.Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          touchMultiplier: 1.4
+        });
+      }
+
+      function scrollToProgress(targetP) {
+        const y = Math.round(clamp01(targetP) * maxScroll);
+        if (lenis) {
+          lenis.scrollTo(y, { duration: 1.1 });
+        } else {
+          window.scrollTo({ top: y, behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+      }
+
+      function scrollToSection(sectionId) {
+        const el = document.getElementById(sectionId);
+        if (!el) return;
+        const navH = navEl ? navEl.offsetHeight : 72 * u;
+        if (lenis) {
+          lenis.scrollTo(el, { offset: -Math.round(navH * 0.85), duration: 1.25 });
+        } else {
+          const top = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - Math.round(navH * 0.85);
+          window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+      }
+
+      // Single requestAnimationFrame loop for opening animation + Lenis + scroll sync
+      function frame(now) {
+        if (lenis) lenis.raf(now);
+
+        if (!reducedMotion) {
+          if (animStart === null) animStart = now;
+          const elapsed = now - animStart;
+
+          if (elapsed >= HOLD_MS * 0.55) {
+            startVideoOnce();
+          }
+
+          const rawGrow = clamp01((elapsed - HOLD_MS) / GROW_MS);
+          growProgress = easeInOutCubic(rawGrow);
+
+          const rawUi = clamp01((elapsed - (HOLD_MS + GROW_MS * 0.55)) / UI_MS);
+          uiProgress = easeOutCubic(rawUi);
+        } else {
+          growProgress = 1;
+          uiProgress = 1;
+        }
+
+        const sy = lenis ? lenis.scroll : (window.scrollY || window.pageYOffset || 0);
+        scrollP = maxScroll > 0 ? clamp01(sy / maxScroll) : 0;
+
+        renderBentoFlow(sy);
+        renderOpening(growProgress, uiProgress);
+        renderScroll(scrollP);
+
+        requestAnimationFrame(frame);
+      }
+
+      // Photo card 3-shot montage (only one visible at a time)
+      const shots = Array.from(photoCard.querySelectorAll('img'));
+      let shotIdx = 0;
+      if (!reducedMotion && shots.length > 1) {
+        setInterval(() => {
+          shots[shotIdx].classList.remove('is-active');
+          shotIdx = (shotIdx + 1) % shots.length;
+          shots[shotIdx].classList.add('is-active');
+        }, 3200);
+      }
+
+      // Bilingual EN / DE switching without reload or scroll reset
+      const LANG_STORAGE_KEY = 'waterwoods-lang';
+      const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
+      function detectInitialLang() {
+        try {
+          const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+          if (saved === 'de' || saved === 'en') return saved;
+        } catch (_) {}
+        const langs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || ''];
+        for (const l of langs) {
+          const code = String(l || '').toLowerCase();
+          if (code.startsWith('de')) return 'de';
+          if (code.startsWith('en')) return 'en';
+        }
+        return 'en';
+      }
+
+      function applyLang(lang, persist = false) {
+        const normalized = lang === 'de' ? 'de' : 'en';
+        const dict = COPY[normalized] || COPY.en;
+        document.documentElement.lang = normalized;
+        document.title = dict.title;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key in dict) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-html');
+          if (key in dict) el.innerHTML = dict[key];
+        });
+
+        langBtns.forEach((btn) => {
+          const active = btn.getAttribute('data-lang') === normalized;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        if (persist) {
+          try {
+            window.localStorage.setItem(LANG_STORAGE_KEY, normalized);
+          } catch (_) {}
+        }
+      }
+
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang'), true));
+      });
+
+      // Nav links, Explore button & Drawer
+      function closeDrawer() {
+        navDrawer.classList.remove('is-open');
+        navDrawer.setAttribute('aria-hidden', 'true');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      menuBtn.addEventListener('click', () => {
+        const open = !navDrawer.classList.contains('is-open');
+        navDrawer.classList.toggle('is-open', open);
+        navDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (navDrawer.classList.contains('is-open') && !navDrawer.contains(e.target) && !menuBtn.contains(e.target)) {
+          closeDrawer();
+        }
+      });
+
+      // Smooth-scroll section links (THE APP / FEATURES / IOS & ANDROID)
+      document.querySelectorAll('[data-scroll-section]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const sectionId = el.getAttribute('data-scroll-section');
+          if (sectionId) {
+            scrollToSection(sectionId);
+            if (window.history && typeof window.history.replaceState === 'function') {
+              window.history.replaceState(null, '', `#${sectionId}`);
+            }
+          }
+          closeDrawer();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navDrawer.classList.contains('is-open')) {
+          closeDrawer();
+        }
+      });
+
+      exploreBtn.addEventListener('click', () => scrollToProgress(0.415));
+      document.getElementById('navLogo').addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollToProgress(0);
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        syncMetrics(false);
+        const sy = lenis ? lenis.scroll : (window.scrollY || window.pageYOffset || 0);
+        renderBentoFlow(sy);
+        renderOpening(growProgress, uiProgress);
+        renderScroll(scrollP);
+      });
+
+      window.addEventListener('orientationchange', () => {
+        setTimeout(() => {
+          syncMetrics(true);
+          const sy = lenis ? lenis.scroll : (window.scrollY || window.pageYOffset || 0);
+          renderBentoFlow(sy);
+          renderOpening(growProgress, uiProgress);
+          renderScroll(scrollP);
+        }, 120);
+      });
+
+      syncMetrics(true);
+      applyLang(detectInitialLang());
+      renderBentoFlow(0);
+      renderOpening(growProgress, uiProgress);
+      renderScroll(0);
+
+      const initialHash = window.location.hash.replace('#', '');
+      if (['app', 'features', 'platforms'].includes(initialHash)) {
+        setTimeout(() => scrollToSection(initialHash), 120);
+      }
+
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+
+</html>
