@@ -1206,6 +1206,21 @@
       transform: scale(1.21);
     }
 
+    .bento-photo.is-ui {
+      min-height: calc(520 * var(--u));
+      background: #07191d;
+    }
+
+    .bento-photo.is-ui img {
+      object-fit: contain;
+      object-position: center;
+      transform: none;
+    }
+
+    .bento-photo.is-ui:hover img {
+      transform: scale(1.02);
+    }
+
     /* Bento Roadmap Strip */
     .bento-roadmap-steps {
       display: grid;
@@ -1695,7 +1710,9 @@
         </div>
 
         <div class="bento-photo b-span-3 b-row-2" data-bento-reveal="tile" data-tilt="6">
-          <img src="./assets/media/app-tree-home.jpg"
+          <img src="./assets/media/app-oak-en.png"
+            data-src-en="./assets/media/app-oak-en.png"
+            data-src-de="./assets/media/app-oak-de.png"
             alt="Waterwoods live 3D tree growth screen">
         </div>
 
@@ -1769,7 +1786,10 @@
         </article>
 
         <div class="bento-photo b-span-3 b-row-2" data-bento-reveal="tile" data-tilt="-6">
-          <img src="./assets/media/app-tree-grove-angle.jpg" alt="Waterwoods living 3D Grove island">
+          <img src="./assets/media/app-spruce-en.jpg"
+            data-src-en="./assets/media/app-spruce-en.jpg"
+            data-src-de="./assets/media/app-spruce-de.jpg"
+            alt="Waterwoods Blue Spruce 3D tree screen">
         </div>
 
         <article class="bento-card is-light b-span-4" data-bento-reveal="card">
@@ -1809,11 +1829,18 @@
             30 days, or all time, or save and restore a complete backup of your progress and Grove anytime.</p>
         </article>
 
-        <!-- Screenshot Placeholder: replace with <div class="bento-photo b-span-12"><img src="./assets/media/widget_dock.jpg" ...></div> when screenshot is ready -->
-        <div class="bento-placeholder b-span-12" data-bento-reveal="card">
-          <span class="placeholder-kicker" data-i18n="phWidgetsKicker">Screenshot Placeholder</span>
-          <strong data-i18n="phWidgetsTitle">1-Tap Vessel Dock &amp; Home Screen Widgets</strong>
-          <span data-i18n="phWidgetsBody">Space reserved for a clean screenshot of the quick-access drink dock and Android home screen widgets.</span>
+        <div class="bento-photo is-ui b-span-6" data-bento-reveal="tile" data-tilt="4">
+          <img src="./assets/media/app-vessels-en.jpg"
+            data-src-en="./assets/media/app-vessels-en.jpg"
+            data-src-de="./assets/media/app-vessels-de.jpg"
+            alt="Waterwoods customizable drink vessels and quick-access dock">
+        </div>
+
+        <div class="bento-photo is-ui b-span-6" data-bento-reveal="tile" data-tilt="-4">
+          <img src="./assets/media/app-history-grove-en.jpg"
+            data-src-en="./assets/media/app-history-grove-en.jpg"
+            data-src-de="./assets/media/app-history-grove-de.jpg"
+            alt="Waterwoods hydration history, streaks, and grove overview">
         </div>
       </div>
     </section>
@@ -2550,6 +2577,11 @@
         document.querySelectorAll('[data-i18n-html]').forEach((el) => {
           const key = el.getAttribute('data-i18n-html');
           if (key in dict) el.innerHTML = dict[key];
+        });
+
+        document.querySelectorAll('img[data-src-en][data-src-de]').forEach((img) => {
+          const nextSrc = normalized === 'de' ? img.getAttribute('data-src-de') : img.getAttribute('data-src-en');
+          if (nextSrc && img.getAttribute('src') !== nextSrc) img.setAttribute('src', nextSrc);
         });
 
         langBtns.forEach((btn) => {
