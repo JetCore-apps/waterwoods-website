@@ -6,10 +6,10 @@ Build one single-page bilingual (EN / DE) website for **Waterwoods**, a mindful 
 
 | Asset | Local Source (`../Socials/`) | How it is used |
 |---|---|---|
-| Hero video | `gemini_generated_video_513422b9.mp4` (starts with the tree in the app and transitions to the Waterwoods logo) | `<video muted playsinline preload="auto">`, no loop, no autoplay attribute (started by script), object-fit cover, covers the whole stage. Plays once and holds its last frame. |
-| Video poster | `Screenshot_20261212_172658_Waterwoods.jpg` (tree on floating island) | A div behind the video with this as background-image, cover, centred. |
-| Brand logo | `logo_minimal.jpeg` | Optional mark next to the nav wordmark or inside the badge card. |
-| App screenshots & social visuals | `Screenshot_20261212_174427_Waterwoods.jpg`, `Screenshot_20261212_184351_Waterwoods.jpg`, and selected social images from `../Socials/` | Used for the 3-shot photo-card montage on the hero and for Tile L & Tile R in the scroll panel. |
+| Hero video | `hero-tree-intro.mp4` (starts with the tree in the app and transitions to the Waterwoods logo) | `<video muted playsinline preload="auto">`, no loop, no autoplay attribute (started by script), object-fit cover, covers the whole stage. Plays once and holds its last frame. |
+| Video poster | `tree-island-poster.jpg` (tree on floating island) | A div behind the video with this as background-image, cover, centred. |
+| Brand logo | `logo-minimal.jpeg` | Optional mark next to the nav wordmark or inside the badge card. |
+| App screenshots & social visuals | `app-tree-home.jpg`, `app-tree-grove-angle.jpg`, and selected social images from `../Socials/` | Used for the 3-shot photo-card montage on the hero and for Tile L & Tile R in the scroll panel. |
 | Smooth scroll | `https://unpkg.com/lenis@1.1.13/dist/lenis.min.js` | Global `Lenis`. |
 
 ## 2. Fonts (self-host the latin woff2 files; font-display:block)
