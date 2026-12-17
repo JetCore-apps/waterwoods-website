@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Waterwoods — Die spielerische Trinktracker-App für mehr Energie</title>
+  <title>Waterwoods — Ruhig trinken, deinen eigenen Hain wachsen lassen</title>
   <meta name="description"
-    content="Mit jedem Glas Wasser lässt du Pflanzen, Bäume und Lebensbäume in deinem eigenen Wald wachsen. Waterwoods ist die ruhige, werbefreie Trinktracker-App – lokal und ohne Account-Zwang.">
+    content="Für alle, die im Fokus-Tunnel ständig vergessen zu trinken – statt nerviger Wecker lässt jedes Glas deinen eigenen Hain wachsen. Ruhig, lokal &amp; werbefrei.">
   <meta name="theme-color" content="#071e24">
   <link rel="canonical" href="https://waterwoods.app/">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/media/favicon-32.png">
@@ -18,19 +18,19 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://waterwoods.app/">
-  <meta property="og:title" content="Waterwoods — Die spielerische Trinktracker-App für mehr Energie">
+  <meta property="og:title" content="Waterwoods — Ruhig trinken, deinen eigenen Hain wachsen lassen">
   <meta property="og:description"
-    content="Dein letzter Wasser-Tracker: Mit jedem Glas lässt du Pflanzen, Bäume und Lebensbäume in deinem eigenen Wald wachsen – lokal, ruhig &amp; werbefrei.">
+    content="Für alle, die im Fokus-Tunnel ständig vergessen zu trinken – statt nerviger Wecker lässt jedes Glas deinen eigenen Hain wachsen. Ruhig, lokal &amp; werbefrei.">
   <meta property="og:image" content="https://waterwoods.app/assets/media/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Waterwoods — Die spielerische 3D Trinktracker-App">
+  <meta property="og:image:alt" content="Waterwoods — Ruhiger Wassertracker mit eigenem Hain">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Waterwoods — Die spielerische Trinktracker-App für mehr Energie">
+  <meta name="twitter:title" content="Waterwoods — Ruhig trinken, deinen eigenen Hain wachsen lassen">
   <meta name="twitter:description"
-    content="Mit jedem Glas lässt du Pflanzen, Bäume und Lebensbäume in deinem eigenen Wald wachsen – lokal &amp; werbefrei.">
+    content="Für alle, die im Fokus-Tunnel ständig vergessen zu trinken – mit jedem Glas wächst dein eigener Hain. Lokal &amp; werbefrei.">
   <meta name="twitter:image" content="https://waterwoods.app/assets/media/og-image.jpg">
 
   <!-- Structured Data (MobileApplication) -->
@@ -43,7 +43,7 @@
       "operatingSystem": "Android, iOS",
       "url": "https://waterwoods.app/",
       "image": "https://waterwoods.app/assets/media/og-image.jpg",
-      "description": "Die spielerische, werbefreie Trinktracker-App: Mit jedem Glas Wasser lässt du Pflanzen, Bäume und Lebensbäume in deinem eigenen 3D-Wald wachsen – lokal und ohne Account-Zwang.",
+      "description": "Für alle, die im Fokus-Tunnel ständig vergessen zu trinken: Mit jedem Glas Wasser wächst dein eigener Hain – ruhig, werbefrei, lokal und ohne Account-Zwang.",
       "inLanguage": ["de", "en"],
       "offers": {
         "@type": "Offer",
@@ -1494,6 +1494,72 @@
       opacity: .68;
     }
 
+    /* 1-Field iOS Waitlist Form (GitHub Pages compatible) */
+    .waitlist-wrap {
+      margin-top: auto;
+      padding-top: calc(14 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--u));
+    }
+
+    .waitlist-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(8 * var(--u));
+      align-items: stretch;
+    }
+
+    .waitlist-input {
+      flex: 1 1 190px;
+      min-width: 0;
+      padding: calc(11 * var(--u)) calc(16 * var(--u));
+      border-radius: 999px;
+      border: 1px solid rgba(11, 31, 36, .22);
+      background: rgba(255, 255, 255, .76);
+      color: var(--ink);
+      font: inherit;
+      font-size: max(13px, calc(13.5 * var(--u)));
+      outline: none;
+      transition: border-color .2s ease, background-color .2s ease;
+    }
+
+    .waitlist-input::placeholder {
+      color: rgba(11, 31, 36, .52);
+    }
+
+    .waitlist-input:focus {
+      border-color: var(--ink);
+      background: #ffffff;
+    }
+
+    .waitlist-submit {
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .waitlist-submit:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    .waitlist-status {
+      font-size: max(12px, calc(12.5 * var(--u)));
+      line-height: 1.45;
+      color: rgba(11, 31, 36, .74);
+      min-height: 1.4em;
+    }
+
+    .waitlist-status.is-success {
+      color: #0f6b4b;
+      font-weight: 500;
+    }
+
+    .waitlist-status.is-error {
+      color: #9e2a2b;
+    }
+
     /* Minimal Editorial Footer */
     .site-footer {
       border-top: 1px solid rgba(11, 31, 36, .13);
@@ -1662,8 +1728,8 @@
       <!-- 6. Shared Title Block -->
       <div class="title-block" id="titleBlock">
         <h1>WATERWOODS</h1>
-        <p data-i18n="heroBody">Regular hydration supports focus, energy, and well-being. Waterwoods turns your daily
-          water goal into a lasting habit — every glass helps your 3D tree grow into a living forest.</p>
+        <p data-i18n="heroBody">A calm water tracker for people who forget to drink when focused — no nagging alarms,
+          just a living grove that grows with every glass.</p>
       </div>
 
       <!-- 7. Hero CTA -->
@@ -1684,8 +1750,8 @@
       <section class="panel" id="panel" aria-label="Your Grove">
         <div class="panel-inner">
           <h2 class="panel-title" id="panelTitle">
-            <span class="w-thin" data-i18n="panelTitleA">DRINK </span><span class="w-bold"
-              data-i18n="panelTitleB">MORE</span>
+            <span class="w-thin" data-i18n="panelTitleA">GROW </span><span class="w-bold"
+              data-i18n="panelTitleB">WITH IT</span>
           </h2>
 
           <p class="panel-copy" id="panelCopy" data-i18n="panelCopy">
@@ -1949,10 +2015,24 @@
             <li data-i18n="platIosLi3">Tailored for smooth 3D visuals on iPhone &amp; iPad</li>
             <li data-i18n="platIosLi4">Planned with native iOS Home Screen Widgets &amp; subtle notifications</li>
           </ul>
-          <div class="plat-actions">
-            <a href="mailto:contact@jetcore.de?subject=Waterwoods%20iOS%20Release" class="store-btn is-secondary">
-              <span data-i18n="iosNotifyCta">Request iOS launch update →</span>
-            </a>
+          <div class="waitlist-wrap">
+            <form id="iosWaitlistForm" class="waitlist-form" novalidate>
+              <input
+                type="email"
+                id="iosWaitlistEmail"
+                name="email"
+                class="waitlist-input"
+                autocomplete="email"
+                required
+                aria-label="Email for iOS waitlist"
+                placeholder="you@example.com"
+                data-i18n-placeholder="iosWaitlistPlaceholder">
+              <button type="submit" id="iosWaitlistBtn" class="store-btn is-primary waitlist-submit">
+                <span data-i18n="iosNotifyCta">Join iOS waitlist →</span>
+              </button>
+            </form>
+            <span id="iosWaitlistStatus" class="waitlist-status" role="status" aria-live="polite"
+              data-i18n="iosWaitlistHint">No spam — just one note when iOS launches.</span>
           </div>
         </article>
 
@@ -2002,19 +2082,19 @@
     (() => {
       const COPY = {
         en: {
-          title: 'Waterwoods — Your Last Water Tracker for More Energy',
+          title: 'Waterwoods — Calm Water Tracker for People Who Forget to Drink',
           loaderCaption: 'Healthy hydration, one glass at a time.',
           navApp: 'THE APP',
           navFeatures: 'FEATURES',
           navPlatforms: 'ANDROID & IOS',
           drawerDownload: 'DOWNLOAD →',
           noteTitle: 'Healthy hydration, made visible',
-          noteSub: 'Personal daily goals, gentle reminders,<br>and your own living 3D forest.',
+          noteSub: 'Personal daily goals, gentle reminders,<br>and your own living grove.',
           badgeKicker: 'EFSA · DGE',
           badgeValue: '1.5–2.5 L',
           badgeTitle: 'Guided by health science',
           badgeSub: 'Recommended minimum daily intake for adults. Adaptable to your personal routine.',
-          heroBody: 'More energy, clearer focus — without constantly having to remember to drink. With every glass, you grow plants, trees, and lifelong trees — until your very own forest takes shape.',
+          heroBody: 'A calm water tracker for people who forget to drink when focused — no nagging alarms, just a living grove that grows with every glass.',
           heroCta: 'DOWNLOAD',
           explore: 'EXPLORE MORE',
           panelTitleA: 'GROW ',
@@ -2026,12 +2106,12 @@
           cardLink: 'Android & iOS →',
           appTitleA: 'THE ',
           appTitleB: 'APP',
-          appLead: 'Your last water tracker. Waterwoods blends effortless hydration tracking with a living 3D world — ad-free, local, and built to help you truly stick with it.',
+          appLead: 'A calm water tracker built for deep work and everyday life — ad-free, local-first, and designed to help you truly stick with it.',
           statSpecies: 'Plants, trees & lifelong trees',
           statOffline: 'Local-first & ad-free',
           statVessels: 'Customizable drink vessels',
           statLang: 'Two languages & ml / fl oz',
-          appCard1Title: 'A Living 3D World That Grows With You',
+          appCard1Title: 'A Living Grove That Grows With You',
           appCard1Body: 'Watch daily plants, weekly trees, and long-term lifelong trees grow smoothly from a delicate sapling to full bloom — framed by a natural sky that shifts from morning light to dusk.',
           appCard2Title: 'Private Without Compromise',
           appCard2Body: 'No account required and no ads. Your hydration history and forest stay local on your device, and any backend or subscription data is handled strictly anonymized.',
@@ -2041,7 +2121,7 @@
           step1Title: 'Log in One Tap',
           step1Body: 'Tap your favorite cup, glass, bottle, or home screen widget whenever you drink.',
           step2Title: 'Watch Your Tree Grow',
-          step2Body: "Every glass brings today's 3D tree closer to 100% — no complex charts or clutter.",
+          step2Body: "Every glass brings today's tree closer to 100% — no complex charts or clutter.",
           step3Title: 'Plant It in Your Grove',
           step3Body: 'Capture a portrait in the Photo Studio, place it on your island, and unlock new species.',
           featTitleA: 'CORE ',
@@ -2050,7 +2130,7 @@
           feat1Title: 'Plants, Trees & Rare Variants',
           feat1Badge: 'Classic · Rare · Lifelong',
           feat1Body: 'Grow familiar favorites like Oak, Willow, Maple, Birch, Pine, and Olive, discover rare collector species — from Sakura and Ginkgo to Baobab and Sequoia — and nurture long-term lifelong trees.',
-          feat2Title: 'Your Personal 3D Grove',
+          feat2Title: 'Your Personal Grove',
           feat2Badge: '2 Islands · Wildlife',
           feat2Body: "Plant completed trees across your Main Grove and an unlockable Sunlit Clearing you can name yourself. Add a woodland pond, watch butterflies drift by, and collect acorns found by your grove's squirrel to unlock new seeds.",
           feat3Title: 'Tree Photo Studio',
@@ -2071,7 +2151,7 @@
           platLead: 'Ready for Android today — and soon bringing the exact same experience to iOS.',
           platAndroidBadge: 'Available · Android 11+',
           platAndroidBody: 'Full experience ready on Android smartphones and tablets — smooth, responsive, and ad-free.',
-          platAndroidLi1: 'Interactive 3D tree growth and personal Grove',
+          platAndroidLi1: 'Interactive tree growth and your personal Grove',
           platAndroidLi2: 'Two Home Screen Widgets for instant 1-tap logging',
           platAndroidLi3: 'Flexible reminders with quiet hours & evening streak saver',
           platAndroidLi4: 'Local-first storage with anonymized backend & subscription handling',
@@ -2079,38 +2159,45 @@
           platIosBody: 'The iOS version is currently in active development, built to deliver the exact same look, feel, and privacy standards.',
           platIosLi1: 'All plants, trees, Grove islands & Photo Studio',
           platIosLi2: 'Same local-first privacy with anonymized data handling and no ads',
-          platIosLi3: 'Tailored for smooth 3D visuals on iPhone & iPad',
+          platIosLi3: 'Tailored for smooth visuals on iPhone & iPad',
           platIosLi4: 'Planned with native iOS Home Screen Widgets & gentle notifications',
           roadmapTitle: 'Current Status',
           rmPhase1Tag: 'Foundation · Ready',
-          rmPhase1Text: '3D tree growth, daily goals & streaks',
+          rmPhase1Text: 'Tree growth, daily goals & streaks',
           rmPhase2Tag: 'Grove & Studio · Ready',
           rmPhase2Text: 'Diverse species, Grove islands & Photo Studio',
           rmPhase3Tag: 'Android · Ready',
           rmPhase3Text: 'Widgets, reminders & full backup',
           rmPhase4Tag: 'iOS · In Progress',
-          rmPhase4Text: '3D adaptation, iOS widgets & release prep',
+          rmPhase4Text: 'iOS graphics, native widgets & release prep',
           androidStoreCta: 'Google Play',
           androidStoreNote: 'Store link coming at launch',
-          iosNotifyCta: 'Request iOS launch update →',
+          iosNotifyCta: 'Join iOS waitlist →',
+          iosWaitlistPlaceholder: 'you@example.com',
+          iosWaitlistHint: 'No spam — just one note when iOS launches.',
+          iosWaitlistInvalid: 'Please enter a valid email address.',
+          iosWaitlistSending: 'Joining waitlist…',
+          iosWaitlistSuccess: 'You are on the list! We will email you as soon as iOS launches.',
+          iosWaitlistFallback: 'Opening your mail app so we can add your address to the iOS waitlist.',
+          iosWaitlistError: 'Could not submit right now. Please email contact@jetcore.de instead.',
           footerImprint: 'Imprint',
           footerPrivacy: 'Privacy Policy',
           footerSupport: 'Support'
         },
         de: {
-          title: 'Waterwoods — Die spielerische Trinktracker-App für mehr Energie',
+          title: 'Waterwoods — Ruhig trinken, deinen eigenen Hain wachsen lassen',
           loaderCaption: 'Gesund trinken — Glas für Glas.',
           navApp: 'DIE APP',
           navFeatures: 'FUNKTIONEN',
           navPlatforms: 'ANDROID & IOS',
           drawerDownload: 'LADEN →',
           noteTitle: 'Gesund trinken, sichtbar gemacht',
-          noteSub: 'Persönliche Tagesziele, sanfte Erinnerungen<br>und dein eigener 3D-Wald.',
+          noteSub: 'Persönliche Tagesziele, sanfte Erinnerungen<br>und dein eigener lebendiger Hain.',
           badgeKicker: 'DGE · EFSA',
           badgeValue: '1,5–2,5 L',
           badgeTitle: 'Gesund durch den Tag',
           badgeSub: 'Empfohlene Mindestmenge für Erwachsene. Individuell an deinen Alltag anpassbar.',
-          heroBody: 'Mehr Energie, klarerer Kopf – ohne ständig ans Trinken denken zu müssen. Mit jedem Glas lässt du Pflanzen, Bäume und Lebensbäume wachsen – bis spielerisch dein ganz eigener Wald entsteht.',
+          heroBody: 'Für alle, die im Fokus-Tunnel ständig vergessen zu trinken — statt nerviger Wecker lässt jedes Glas deinen eigenen Hain wachsen.',
           heroCta: 'INSTALLIEREN',
           explore: 'MEHR ENTDECKEN',
           panelTitleA: 'WACHSE ',
@@ -2122,12 +2209,12 @@
           cardLink: 'Android & iOS →',
           appTitleA: 'DIE ',
           appTitleB: 'APP',
-          appLead: 'Dein letzter Wasser-Tracker. Waterwoods verbindet müheloses Trink-Tracking mit einer lebendigen 3D-Welt – werbefrei, lokal und gebaut, damit du wirklich dranbleibst.',
+          appLead: 'Ruhiges Trink-Tracking für Fokus-Alltag und Schreibtisch — werbefrei, lokal und gebaut, damit du ohne Druck wirklich dranbleibst.',
           statSpecies: 'Pflanzen, Bäume & Lebensbäume',
           statOffline: 'Lokal & werbefrei',
           statVessels: 'Anpassbare Trinkgefäße',
           statLang: 'Deutsch & Englisch · ml / fl oz',
-          appCard1Title: 'Eine 3D-Welt, die mit dir wächst',
+          appCard1Title: 'Ein lebendiger Hain, der mit dir wächst',
           appCard1Body: 'Lass Tagespflanzen, Wochenbäume und langfristige Lebensbäume vom zarten Setzling bis zur vollen Krone wachsen — begleitet von einer natürlichen Lichtstimmung von morgens bis abends.',
           appCard2Title: 'Datenschutz ohne Kompromisse',
           appCard2Body: 'Kein Konto nötig und keine Werbung. Dein Trinkverlauf und dein Hain bleiben lokal auf deinem Gerät; etwaige Backend- oder Abo-Daten werden streng anonymisiert verarbeitet.',
@@ -2146,7 +2233,7 @@
           feat1Title: 'Pflanzen, Bäume & seltene Varianten',
           feat1Badge: 'Klassiker · Exoten · Lebensbäume',
           feat1Body: 'Ziehe vertraute Favoriten wie Eiche, Weide, Ahorn, Birke, Kiefer oder Olive groß, entdecke seltene Sammler-Arten — von Sakura und Ginkgo bis Baobab und Mammutbaum — und pflege langfristige Lebensbäume.',
-          feat2Title: 'Dein persönlicher 3D-Hain',
+          feat2Title: 'Dein persönlicher Hain',
           feat2Badge: 'Insel · Tierwelt',
           feat2Body: 'Pflanze ausgewachsene Bäume auf deinem Hain. Ergänze einen Waldteich, beobachte Schmetterlinge und sammle Eicheln für neue Samenkapseln.',
           feat3Title: 'Baum-Fotostudio',
@@ -2167,7 +2254,7 @@
           platLead: 'Bereit für Android – und bald auch mit dem gleichen Erlebnis auf iOS.',
           platAndroidBadge: 'Verfügbar · Ab Android 11',
           platAndroidBody: 'Das volle Erlebnis für Android-Smartphones und -Tablets — flüssig, aufgeräumt und komplett werbefrei.',
-          platAndroidLi1: 'Interaktives 3D-Wachstum und dein persönlicher Wald',
+          platAndroidLi1: 'Lebendiges Baumwachstum und dein persönlicher Hain',
           platAndroidLi2: 'Zwei Homescreen-Widgets für schnelles Eintragen mit einem Fingertipp',
           platAndroidLi3: 'Flexible Erinnerungen mit Ruhezeit & Abend-Hinweis',
           platAndroidLi4: 'Lokale Datenspeicherung mit anonymisierter Backend- & Abo-Verarbeitung',
@@ -2175,20 +2262,27 @@
           platIosBody: 'Die iOS-Version befindet sich aktuell in aktiver Entwicklung — mit exakt demselben Design, Funktionsumfang und Datenschutz.',
           platIosLi1: 'Alle Pflanzen, Bäume, Hain-Inseln & das Baum-Fotostudio',
           platIosLi2: 'Gleicher Datenschutz mit lokalen App-Daten, anonymisierter Verarbeitung und ohne Werbung',
-          platIosLi3: 'Optimiert für flüssige 3D-Darstellung auf iPhone & iPad',
+          platIosLi3: 'Optimiert für flüssige Darstellung auf iPhone & iPad',
           platIosLi4: 'Geplant mit nativen iOS-Homescreen-Widgets & dezenten Mitteilungen',
           roadmapTitle: 'Aktueller Stand',
           rmPhase1Tag: 'Basis · Fertig',
-          rmPhase1Text: '3D-Wachstum, Tagesziele & Serien',
+          rmPhase1Text: 'Baumwachstum, Tagesziele & Serien',
           rmPhase2Tag: 'Hain & Studio · Fertig',
           rmPhase2Text: 'Vielfältige Arten, Hain-Inseln & Fotostudio',
           rmPhase3Tag: 'Android · Bereit',
           rmPhase3Text: 'Widgets, Erinnerungen & Backup',
           rmPhase4Tag: 'iOS · In Arbeit',
-          rmPhase4Text: '3D-Anpassung, iOS-Widgets & Release',
+          rmPhase4Text: 'iOS-Grafik, native Widgets & Release',
           androidStoreCta: 'Google Play',
           androidStoreNote: 'Store-Link folgt zum Launch',
-          iosNotifyCta: 'iOS-Start-Info anfragen →',
+          iosNotifyCta: 'Auf die iOS-Warteliste →',
+          iosWaitlistPlaceholder: 'deine@email.de',
+          iosWaitlistHint: 'Kein Spam — nur eine kurze Mail zum iOS-Start.',
+          iosWaitlistInvalid: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+          iosWaitlistSending: 'Wird eingetragen…',
+          iosWaitlistSuccess: 'Du bist dabei! Wir schreiben dir, sobald Waterwoods für iOS startet.',
+          iosWaitlistFallback: 'Dein Mail-Programm öffnet sich, damit wir dich auf die iOS-Warteliste setzen können.',
+          iosWaitlistError: 'Gerade nicht erreichbar — schreib uns gerne kurz an contact@jetcore.de.',
           footerImprint: 'Impressum',
           footerPrivacy: 'Datenschutz',
           footerSupport: 'Support'
@@ -2634,6 +2728,11 @@
           if (key in dict) el.innerHTML = dict[key];
         });
 
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (key in dict) el.setAttribute('placeholder', dict[key]);
+        });
+
         document.querySelectorAll('img[data-src-en][data-src-de]').forEach((img) => {
           const nextSrc = normalized === 'de' ? img.getAttribute('data-src-de') : img.getAttribute('data-src-en');
           if (nextSrc && img.getAttribute('src') !== nextSrc) img.setAttribute('src', nextSrc);
@@ -2723,6 +2822,72 @@
           renderScroll(scrollP);
         }, 120);
       });
+
+      // GitHub Pages iOS Waitlist handler
+      // Paste your free Formspree (https://formspree.io/f/XXXX) or Buttondown endpoint here
+      // to collect waitlist sign-ups directly without leaving the page.
+      const IOS_WAITLIST_ENDPOINT = '';
+      const iosWaitlistForm = document.getElementById('iosWaitlistForm');
+      const iosWaitlistEmail = document.getElementById('iosWaitlistEmail');
+      const iosWaitlistBtn = document.getElementById('iosWaitlistBtn');
+      const iosWaitlistStatus = document.getElementById('iosWaitlistStatus');
+
+      if (iosWaitlistForm && iosWaitlistEmail && iosWaitlistBtn && iosWaitlistStatus) {
+        iosWaitlistForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const lang = document.documentElement.lang === 'de' ? 'de' : 'en';
+          const dict = COPY[lang] || COPY.en;
+          const email = iosWaitlistEmail.value.trim();
+
+          iosWaitlistStatus.classList.remove('is-success', 'is-error');
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            iosWaitlistStatus.textContent = dict.iosWaitlistInvalid;
+            iosWaitlistStatus.classList.add('is-error');
+            iosWaitlistEmail.focus();
+            return;
+          }
+
+          if (!IOS_WAITLIST_ENDPOINT) {
+            const subject = encodeURIComponent('Waterwoods iOS Waitlist');
+            const body = encodeURIComponent(
+              lang === 'de'
+                ? `Hi, bitte trag meine E-Mail für den Waterwoods iOS-Start ein: ${email}`
+                : `Hi, please add my email to the Waterwoods iOS launch waitlist: ${email}`
+            );
+            iosWaitlistStatus.textContent = dict.iosWaitlistFallback;
+            iosWaitlistStatus.classList.add('is-success');
+            window.location.href = `mailto:contact@jetcore.de?subject=${subject}&body=${body}`;
+            return;
+          }
+
+          iosWaitlistBtn.disabled = true;
+          iosWaitlistStatus.textContent = dict.iosWaitlistSending;
+          try {
+            const res = await fetch(IOS_WAITLIST_ENDPOINT, {
+              method: 'POST',
+              headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                email,
+                lang,
+                source: 'waterwoods.app',
+                platform: 'iOS'
+              })
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            iosWaitlistEmail.value = '';
+            iosWaitlistStatus.textContent = dict.iosWaitlistSuccess;
+            iosWaitlistStatus.classList.add('is-success');
+          } catch (_) {
+            iosWaitlistStatus.textContent = dict.iosWaitlistError;
+            iosWaitlistStatus.classList.add('is-error');
+          } finally {
+            iosWaitlistBtn.disabled = false;
+          }
+        });
+      }
 
       syncMetrics(true);
       applyLang(detectInitialLang());
