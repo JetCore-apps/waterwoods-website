@@ -1,17 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Waterwoods — Grow your forest with every sip</title>
-  <link rel="icon" type="image/jpeg" href="./assets/media/logo-minimal.jpeg">
+  <title>Waterwoods — Die spielerische Trinktracker-App für mehr Energie</title>
+  <meta name="description"
+    content="Mit jedem Glas Wasser lässt du Pflanzen, Bäume und Lebensbäume in deinem eigenen Wald wachsen. Waterwoods ist die ruhige, werbefreie Trinktracker-App – lokal und ohne Account-Zwang.">
+  <meta name="theme-color" content="#071e24">
+  <link rel="canonical" href="https://waterwoods.app/">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/media/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/media/apple-touch-icon.png">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Waterwoods">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://waterwoods.app/">
+  <meta property="og:title" content="Waterwoods — Die spielerische Trinktracker-App für mehr Energie">
+  <meta property="og:description"
+    content="Dein letzter Wasser-Tracker: Mit jedem Glas lässt du Pflanzen, Bäume und Lebensbäume in deinem eigenen Wald wachsen – lokal, ruhig &amp; werbefrei.">
+  <meta property="og:image" content="https://waterwoods.app/assets/media/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Waterwoods — Die spielerische 3D Trinktracker-App">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Waterwoods — Die spielerische Trinktracker-App für mehr Energie">
+  <meta name="twitter:description"
+    content="Mit jedem Glas lässt du Pflanzen, Bäume und Lebensbäume in deinem eigenen Wald wachsen – lokal &amp; werbefrei.">
+  <meta name="twitter:image" content="https://waterwoods.app/assets/media/og-image.jpg">
+
+  <!-- Structured Data (MobileApplication) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      "name": "Waterwoods",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Android, iOS",
+      "url": "https://waterwoods.app/",
+      "image": "https://waterwoods.app/assets/media/og-image.jpg",
+      "description": "Die spielerische, werbefreie Trinktracker-App: Mit jedem Glas Wasser lässt du Pflanzen, Bäume und Lebensbäume in deinem eigenen 3D-Wald wachsen – lokal und ohne Account-Zwang.",
+      "inLanguage": ["de", "en"],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "JetCore",
+        "url": "https://jetcore.de/"
+      }
+    }
+  </script>
   <style>
     @font-face {
       font-family: 'Cormorant Garamond';
       font-style: normal;
       font-weight: 300 600;
-      font-display: block;
+      font-display: swap;
       src: url('./assets/fonts/cormorant-garamond-normal.woff2') format('woff2');
     }
 
@@ -19,7 +70,7 @@
       font-family: 'Cormorant Garamond';
       font-style: italic;
       font-weight: 300 600;
-      font-display: block;
+      font-display: swap;
       src: url('./assets/fonts/cormorant-garamond-italic.woff2') format('woff2');
     }
 
@@ -27,7 +78,7 @@
       font-family: 'Inter';
       font-style: normal;
       font-weight: 100 700;
-      font-display: block;
+      font-display: swap;
       src: url('./assets/fonts/inter.woff2') format('woff2');
     }
 
@@ -157,7 +208,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      background: var(--stage) url('./assets/media/tree-island-poster.jpg') center / cover no-repeat;
+      background: var(--stage) url('./assets/media/tree-island-poster.webp') center / cover no-repeat;
     }
 
     .vid video {
@@ -1498,7 +1549,7 @@
   <!-- Fixed Nav across Hero & Bento Flow -->
   <header class="nav" id="nav">
     <a href="#" class="nav-logo" id="navLogo" aria-label="Waterwoods Home">
-      <img class="nav-logo-mark" src="./assets/media/logo-minimal.jpeg" alt="" aria-hidden="true">
+      <img class="nav-logo-mark" src="./assets/media/logo-minimal.webp" alt="" aria-hidden="true" decoding="async">
       <span>WATERWOODS</span>
     </a>
 
@@ -1602,9 +1653,9 @@
         </div>
 
         <div class="photo-card" id="photoCard" aria-label="Waterwoods editorial moments">
-          <img class="is-active" src="./assets/media/social-bleib-im-flow.jpg" alt="Bleib im Flow — Waterwoods">
-          <img src="./assets/media/social-jetzt-starten-bottle.jpg" alt="Jetzt starten — Waterwoods App">
-          <img src="./assets/media/social-deine-balance.jpg" alt="Deine Balance — Täglich erinnert">
+          <img class="is-active" src="./assets/media/social-bleib-im-flow.webp" alt="Bleib im Flow — Waterwoods" decoding="async">
+          <img src="./assets/media/social-jetzt-starten-bottle.webp" alt="Jetzt starten — Waterwoods App" loading="lazy" decoding="async">
+          <img src="./assets/media/social-deine-balance.webp" alt="Deine Balance — Täglich erinnert" loading="lazy" decoding="async">
         </div>
       </div>
 
@@ -1658,12 +1709,12 @@
           </article>
 
           <div class="tile tile-l" id="tileL">
-            <img src="./assets/media/tree-island-poster.jpg"
-              alt="Waterwoods living oak tree on a floating island beneath the moon">
+            <img src="./assets/media/tree-island-poster.webp"
+              alt="Waterwoods living oak tree on a floating island beneath the moon" loading="lazy" decoding="async">
           </div>
 
           <div class="tile tile-r" id="tileR">
-            <img id="tileRImg" src="./assets/media/social-volle-energie.jpg" alt="Waterwoods mindful hydration visual">
+            <img id="tileRImg" src="./assets/media/social-volle-energie.webp" alt="Waterwoods mindful hydration visual" loading="lazy" decoding="async">
           </div>
         </div>
       </section>
@@ -1692,8 +1743,8 @@
 
         <div class="bento-stats b-span-4" data-bento-reveal="card">
           <div class="bento-stat is-accent">
-            <div class="bento-stat-val">37</div>
-            <div class="bento-stat-label" data-i18n="statSpecies">Unique 3D tree species</div>
+            <div class="bento-stat-val">3D</div>
+            <div class="bento-stat-label" data-i18n="statSpecies">Plants, trees &amp; lifelong trees</div>
           </div>
           <div class="bento-stat">
             <div class="bento-stat-val">100%</div>
@@ -1710,8 +1761,8 @@
         </div>
 
         <div class="bento-photo b-span-3 b-row-2" data-bento-reveal="tile" data-tilt="6">
-          <img src="./assets/media/app-oak-en.png" data-src-en="./assets/media/app-oak-en.png"
-            data-src-de="./assets/media/app-oak-de.png" alt="Waterwoods live 3D tree growth screen">
+          <img src="./assets/media/app-oak-en.webp" data-src-en="./assets/media/app-oak-en.webp"
+            data-src-de="./assets/media/app-oak-de.webp" alt="Waterwoods live 3D tree growth screen" loading="lazy" decoding="async">
         </div>
 
         <article class="bento-card is-light b-span-5" data-bento-reveal="card">
@@ -1769,11 +1820,11 @@
       <div class="bento-grid">
         <article class="bento-card is-dark b-span-5" data-bento-reveal="card">
           <div class="bento-card-top">
-            <span class="bento-badge" data-i18n="feat1Badge">17 Core · 20 Exotic</span>
+            <span class="bento-badge" data-i18n="feat1Badge">Classic · Rare · Lifelong</span>
           </div>
-          <h3 data-i18n="feat1Title">37 Tree Species &amp; Rare Variants</h3>
-          <p data-i18n="feat1Body">Grow 17 familiar trees like Oak, Willow, Maple, Birch, Pine, and Olive, and unlock 20
-            rare collector species — from Sakura and Ginkgo to Baobab and Sequoia — plus 3 special luminous variants.
+          <h3 data-i18n="feat1Title">Plants, Trees &amp; Rare Variants</h3>
+          <p data-i18n="feat1Body">Grow familiar favorites like Oak, Willow, Maple, Birch, Pine, and Olive, discover rare
+            collector species — from Sakura and Ginkgo to Baobab and Sequoia — and nurture long-term lifelong trees.
           </p>
         </article>
 
@@ -1788,8 +1839,8 @@
         </article>
 
         <div class="bento-photo b-span-3 b-row-2" data-bento-reveal="tile" data-tilt="-6">
-          <img src="./assets/media/app-spruce-en.jpg" data-src-en="./assets/media/app-spruce-en.jpg"
-            data-src-de="./assets/media/app-spruce-de.jpg" alt="Waterwoods Blue Spruce 3D tree screen">
+          <img src="./assets/media/app-spruce-en.webp" data-src-en="./assets/media/app-spruce-en.webp"
+            data-src-de="./assets/media/app-spruce-de.webp" alt="Waterwoods Blue Spruce 3D tree screen" loading="lazy" decoding="async">
         </div>
 
         <article class="bento-card is-light b-span-4" data-bento-reveal="card">
@@ -1830,15 +1881,15 @@
         </article>
 
         <div class="bento-photo is-ui b-span-6" data-bento-reveal="tile" data-tilt="4">
-          <img src="./assets/media/app-vessels-en.jpg" data-src-en="./assets/media/app-vessels-en.jpg"
-            data-src-de="./assets/media/app-vessels-de.jpg"
-            alt="Waterwoods customizable drink vessels and quick-access dock">
+          <img src="./assets/media/app-vessels-en.webp" data-src-en="./assets/media/app-vessels-en.webp"
+            data-src-de="./assets/media/app-vessels-de.webp"
+            alt="Waterwoods customizable drink vessels and quick-access dock" loading="lazy" decoding="async">
         </div>
 
         <div class="bento-photo is-ui b-span-6" data-bento-reveal="tile" data-tilt="-4">
-          <img src="./assets/media/app-history-grove-en.jpg" data-src-en="./assets/media/app-history-grove-en.jpg"
-            data-src-de="./assets/media/app-history-grove-de.jpg"
-            alt="Waterwoods hydration history, streaks, and grove overview">
+          <img src="./assets/media/app-history-grove-en.webp" data-src-en="./assets/media/app-history-grove-en.webp"
+            data-src-de="./assets/media/app-history-grove-de.webp"
+            alt="Waterwoods hydration history, streaks, and grove overview" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -1893,7 +1944,7 @@
           <p data-i18n="platIosBody">The iOS version is currently in active development, built to deliver the exact same
             look, feel, and privacy standards.</p>
           <ul class="bento-list">
-            <li data-i18n="platIosLi1">Identical 37 tree species, Grove islands &amp; Photo Studio</li>
+            <li data-i18n="platIosLi1">All plants, trees, Grove islands &amp; Photo Studio</li>
             <li data-i18n="platIosLi2">Same local-first privacy with anonymized data handling and no ads</li>
             <li data-i18n="platIosLi3">Tailored for smooth 3D visuals on iPhone &amp; iPad</li>
             <li data-i18n="platIosLi4">Planned with native iOS Home Screen Widgets &amp; subtle notifications</li>
@@ -1916,7 +1967,7 @@
             </div>
             <div class="roadmap-step">
               <strong data-i18n="rmPhase2Tag">Grove &amp; Studio · Ready</strong>
-              <span data-i18n="rmPhase2Text">37 species, 2 islands &amp; Photo Studio</span>
+              <span data-i18n="rmPhase2Text">Diverse species, Grove islands &amp; Photo Studio</span>
             </div>
             <div class="roadmap-step">
               <strong data-i18n="rmPhase3Tag">Android · Ready</strong>
@@ -1951,37 +2002,37 @@
     (() => {
       const COPY = {
         en: {
-          title: 'Waterwoods — Healthy hydration, grown into a living forest',
+          title: 'Waterwoods — Your Last Water Tracker for More Energy',
           loaderCaption: 'Healthy hydration, one glass at a time.',
           navApp: 'THE APP',
           navFeatures: 'FEATURES',
           navPlatforms: 'ANDROID & IOS',
           drawerDownload: 'DOWNLOAD →',
           noteTitle: 'Healthy hydration, made visible',
-          noteSub: 'Personal daily goals, gentle reminders,<br>and a living 3D tree.',
+          noteSub: 'Personal daily goals, gentle reminders,<br>and your own living 3D forest.',
           badgeKicker: 'EFSA · DGE',
           badgeValue: '1.5–2.5 L',
           badgeTitle: 'Guided by health science',
           badgeSub: 'Recommended minimum daily intake for adults. Adaptable to your personal routine.',
-          heroBody: 'Regular hydration supports focus, energy, and well-being. Waterwoods turns your daily water goal into a lasting habit — every glass helps your 3D tree grow into a living forest.',
+          heroBody: 'More energy, clearer focus — without constantly having to remember to drink. With every glass, you grow plants, trees, and lifelong trees — until your very own forest takes shape.',
           heroCta: 'DOWNLOAD',
           explore: 'EXPLORE MORE',
-          panelTitleA: 'DRINK ',
-          panelTitleB: 'MORE',
-          panelCopy: 'Small habits make a lasting difference. Waterwoods makes healthy hydration visible — with living 3D trees, daily streaks, and reminders that respect your quiet hours.',
+          panelTitleA: 'GROW ',
+          panelTitleB: 'WITH IT',
+          panelCopy: 'Headaches, afternoon slumps, and "I barely drank any water today" become a thing of the past. Waterwoods nudges you gently at the right moment — and rewards every sip with visible growth.',
           panelCta: 'GET THE APP',
-          cardHeading: 'Why visible progress<br>builds better habits',
-          cardBody: 'Good intentions fade when they stay abstract. Watching your daily water goal grow a tree — and planting it in your Grove — keeps hydration effortless day after day.',
+          cardHeading: 'Why the habit<br>actually sticks',
+          cardBody: 'Abstract milliliter numbers stop mattering after three days. When your daily goal grows into plants and trees that you plant in your Grove, you see results every day — and stick with it.',
           cardLink: 'Android & iOS →',
           appTitleA: 'THE ',
           appTitleB: 'APP',
-          appLead: "Waterwoods combines effortless water tracking with a living 3D world. Every logged glass nurtures today's tree on its floating island — and once you reach your daily goal, you can capture and plant it into your personal Grove.",
-          statSpecies: 'Unique 3D tree species',
+          appLead: 'Your last water tracker. Waterwoods blends effortless hydration tracking with a living 3D world — ad-free, local, and built to help you truly stick with it.',
+          statSpecies: 'Plants, trees & lifelong trees',
           statOffline: 'Local-first & ad-free',
           statVessels: 'Customizable drink vessels',
           statLang: 'Two languages & ml / fl oz',
-          appCard1Title: 'A Living 3D Tree Every Day',
-          appCard1Body: 'Watch your tree grow smoothly from a delicate sapling to full bloom as you drink throughout the day, framed by a natural sky that shifts from morning light to dusk.',
+          appCard1Title: 'A Living 3D World That Grows With You',
+          appCard1Body: 'Watch daily plants, weekly trees, and long-term lifelong trees grow smoothly from a delicate sapling to full bloom — framed by a natural sky that shifts from morning light to dusk.',
           appCard2Title: 'Private Without Compromise',
           appCard2Body: 'No account required and no ads. Your hydration history and forest stay local on your device, and any backend or subscription data is handled strictly anonymized.',
           appCard3Title: 'Designed for Everyday Life',
@@ -1996,9 +2047,9 @@
           featTitleA: 'CORE ',
           featTitleB: 'FEATURES',
           featLead: 'Thoughtfully crafted around healthy daily habits — clear, motivating, and free from unnecessary noise.',
-          feat1Title: '37 Tree Species & Rare Variants',
-          feat1Badge: '17 Core · 20 Exotic',
-          feat1Body: 'Grow 17 familiar trees like Oak, Willow, Maple, Birch, Pine, and Olive, and unlock 20 rare collector species — from Sakura and Ginkgo to Baobab and Sequoia — plus 3 special luminous variants.',
+          feat1Title: 'Plants, Trees & Rare Variants',
+          feat1Badge: 'Classic · Rare · Lifelong',
+          feat1Body: 'Grow familiar favorites like Oak, Willow, Maple, Birch, Pine, and Olive, discover rare collector species — from Sakura and Ginkgo to Baobab and Sequoia — and nurture long-term lifelong trees.',
           feat2Title: 'Your Personal 3D Grove',
           feat2Badge: '2 Islands · Wildlife',
           feat2Body: "Plant completed trees across your Main Grove and an unlockable Sunlit Clearing you can name yourself. Add a woodland pond, watch butterflies drift by, and collect acorns found by your grove's squirrel to unlock new seeds.",
@@ -2017,7 +2068,7 @@
           phWidgetsKicker: 'Screenshot Placeholder',
           phWidgetsTitle: '1-Tap Vessel Dock & Home Screen Widgets',
           phWidgetsBody: 'Space reserved for a clean screenshot of the quick-access drink dock and Android home screen widgets.',
-          platLead: 'Waterwoods is ready for Android today — and we are actively bringing the same experience to iOS.',
+          platLead: 'Ready for Android today — and soon bringing the exact same experience to iOS.',
           platAndroidBadge: 'Available · Android 11+',
           platAndroidBody: 'Full experience ready on Android smartphones and tablets — smooth, responsive, and ad-free.',
           platAndroidLi1: 'Interactive 3D tree growth and personal Grove',
@@ -2026,7 +2077,7 @@
           platAndroidLi4: 'Local-first storage with anonymized backend & subscription handling',
           platIosBadge: 'In Development',
           platIosBody: 'The iOS version is currently in active development, built to deliver the exact same look, feel, and privacy standards.',
-          platIosLi1: 'Identical 37 tree species, Grove islands & Photo Studio',
+          platIosLi1: 'All plants, trees, Grove islands & Photo Studio',
           platIosLi2: 'Same local-first privacy with anonymized data handling and no ads',
           platIosLi3: 'Tailored for smooth 3D visuals on iPhone & iPad',
           platIosLi4: 'Planned with native iOS Home Screen Widgets & gentle notifications',
@@ -2034,7 +2085,7 @@
           rmPhase1Tag: 'Foundation · Ready',
           rmPhase1Text: '3D tree growth, daily goals & streaks',
           rmPhase2Tag: 'Grove & Studio · Ready',
-          rmPhase2Text: '37 species, 2 islands & Photo Studio',
+          rmPhase2Text: 'Diverse species, Grove islands & Photo Studio',
           rmPhase3Tag: 'Android · Ready',
           rmPhase3Text: 'Widgets, reminders & full backup',
           rmPhase4Tag: 'iOS · In Progress',
@@ -2047,54 +2098,54 @@
           footerSupport: 'Support'
         },
         de: {
-          title: 'Waterwoods — Gesund trinken, sichtbar gewachsen',
+          title: 'Waterwoods — Die spielerische Trinktracker-App für mehr Energie',
           loaderCaption: 'Gesund trinken — Glas für Glas.',
           navApp: 'DIE APP',
           navFeatures: 'FUNKTIONEN',
           navPlatforms: 'ANDROID & IOS',
           drawerDownload: 'LADEN →',
           noteTitle: 'Gesund trinken, sichtbar gemacht',
-          noteSub: 'Persönliche Tagesziele, sanfte Erinnerungen<br>und ein lebendiger 3D-Baum.',
+          noteSub: 'Persönliche Tagesziele, sanfte Erinnerungen<br>und dein eigener 3D-Wald.',
           badgeKicker: 'DGE · EFSA',
           badgeValue: '1,5–2,5 L',
           badgeTitle: 'Gesund durch den Tag',
           badgeSub: 'Empfohlene Mindestmenge für Erwachsene. Individuell an deinen Alltag anpassbar.',
-          heroBody: 'Ausreichend Wasser stärkt Konzentration, Energie und Wohlbefinden. Waterwoods macht dein tägliches Trinkziel zu einer Gewohnheit — jedes Glas lässt deinen 3D-Baum wachsen.',
+          heroBody: 'Mehr Energie, klarerer Kopf – ohne ständig ans Trinken denken zu müssen. Mit jedem Glas lässt du Pflanzen, Bäume und Lebensbäume wachsen – bis spielerisch dein ganz eigener Wald entsteht.',
           heroCta: 'INSTALLIEREN',
           explore: 'MEHR ENTDECKEN',
-          panelTitleA: 'TRINKE ',
-          panelTitleB: 'MEHR',
-          panelCopy: 'Kleine Gewohnheiten machen langfristig den Unterschied. Waterwoods macht gesundes Trinken sichtbar — mit lebendigen 3D-Bäumen, Serien und smarten Erinnerungen.',
+          panelTitleA: 'WACHSE ',
+          panelTitleB: 'MIT',
+          panelCopy: 'Kopfweh, Nachmittagstief und „Ich hab heute schon wieder zu wenig getrunken“ gehören der Vergangenheit an. Waterwoods erinnert dich sanft zur richtigen Zeit – und belohnt jeden Schluck mit sichtbarem Wachstum.',
           panelCta: 'APP HOLEN',
-          cardHeading: 'Warum sichtbarer Fortschritt<br>Gewohnheiten stärkt',
-          cardBody: 'Gute Vorsätze bleiben eher bestehen, wenn man den Fortschritt sieht. Jedes erreichte Tagesziel lässt deinen Baum reifen und deinen persönlichen Hain weiter wachsen.',
+          cardHeading: 'Warum du endlich<br>dranbleibst',
+          cardBody: 'Abstrakte Milliliter-Zahlen sind nach drei Tagen egal. Wenn dein tägliches Ziel aber zu Pflanzen und Bäumen heranwächst, die du in deinen Hain pflanzt, siehst du jeden Tag Resultate – und bleibst dran.',
           cardLink: 'Android & iOS →',
           appTitleA: 'DIE ',
           appTitleB: 'APP',
-          appLead: 'Waterwoods verbindet müheloses Trink-Tracking mit einer lebendigen 3D-Welt. Jedes eingetragene Glas lässt deinen heutigen Baum wachsen — ist dein Tagesziel erreicht, pflanzt du ihn in deinen persönlichen Hain.',
-          statSpecies: 'Einzigartige 3D-Baumarten',
+          appLead: 'Dein letzter Wasser-Tracker. Waterwoods verbindet müheloses Trink-Tracking mit einer lebendigen 3D-Welt – werbefrei, lokal und gebaut, damit du wirklich dranbleibst.',
+          statSpecies: 'Pflanzen, Bäume & Lebensbäume',
           statOffline: 'Lokal & werbefrei',
           statVessels: 'Anpassbare Trinkgefäße',
           statLang: 'Deutsch & Englisch · ml / fl oz',
-          appCard1Title: 'Jeden Tag ein lebendiger 3D-Baum',
-          appCard1Body: 'Verfolge, wie dein Baum im Laufe des Tages vom zarten Setzling bis zur vollen Krone heranwächst — begleitet von einer natürlichen Lichtstimmung von morgens bis abends.',
+          appCard1Title: 'Eine 3D-Welt, die mit dir wächst',
+          appCard1Body: 'Lass Tagespflanzen, Wochenbäume und langfristige Lebensbäume vom zarten Setzling bis zur vollen Krone wachsen — begleitet von einer natürlichen Lichtstimmung von morgens bis abends.',
           appCard2Title: 'Datenschutz ohne Kompromisse',
           appCard2Body: 'Kein Konto nötig und keine Werbung. Dein Trinkverlauf und dein Hain bleiben lokal auf deinem Gerät; etwaige Backend- oder Abo-Daten werden streng anonymisiert verarbeitet.',
           appCard3Title: 'Gemacht für deinen Alltag',
-          appCard3Body: 'Trage jedes Getränk mit einem Tipp ein — mit deiner gewohnten Tasse, deinem Glas, deiner Flasche oder Karaffe in ml oder fl oz. Sprache jederzeit direkt in der App wechselbar.',
+          appCard3Body: 'Trage jedes Getränk mit einem Fingertipp ein — mit deiner gewohnten Tasse, deinem Glas, deiner Flasche oder Karaffe in ml oder fl oz. Sprache jederzeit direkt in der App wechselbar.',
           stepsBadge: 'So einfach funktioniert’s',
-          step1Title: 'Mit einem Tipp eintragen',
+          step1Title: 'Mit einem Fingertipp eintragen',
           step1Body: 'Tippe auf dein Glas, deine Flasche oder das Homescreen-Widget, sobald du etwas trinkst.',
-          step2Title: 'Dein Baum wächst mit',
-          step2Body: 'Jedes Glas bringt deinen 3D-Baum näher an 100 % — ganz ohne überladene Diagramme.',
+          step2Title: 'Deine Welt wächst mit',
+          step2Body: 'Jedes Glas bringt deine Pflanze oder deinen Baum sichtbar weiter — ganz ohne überladene Diagramme.',
           step3Title: 'In deinen Hain pflanzen',
-          step3Body: 'Im Fotostudio festhalten, auf deiner Insel platzieren und neue Baumarten entdecken.',
+          step3Body: 'Im Fotostudio festhalten, auf deiner Insel platzieren und neue Arten entdecken.',
           featTitleA: 'ALLE ',
           featTitleB: 'FUNKTIONEN',
           featLead: 'Durchdacht für gesunde Alltagsgewohnheiten — klar, motivierend und frei von unnötiger Ablenkung.',
-          feat1Title: '37 Baumarten & Seltene Varianten',
-          feat1Badge: '17 Basis · 20 Exoten',
-          feat1Body: 'Ziehe 17 vertraute Arten wie Eiche, Weide, Ahorn, Birke, Kiefer oder Olive groß und entdecke 20 seltene Sammler-Arten — von Sakura und Ginkgo bis Baobab und Mammutbaum — sowie 3 besondere Leucht-Varianten.',
+          feat1Title: 'Pflanzen, Bäume & seltene Varianten',
+          feat1Badge: 'Klassiker · Exoten · Lebensbäume',
+          feat1Body: 'Ziehe vertraute Favoriten wie Eiche, Weide, Ahorn, Birke, Kiefer oder Olive groß, entdecke seltene Sammler-Arten — von Sakura und Ginkgo bis Baobab und Mammutbaum — und pflege langfristige Lebensbäume.',
           feat2Title: 'Dein persönlicher 3D-Hain',
           feat2Badge: 'Insel · Tierwelt',
           feat2Body: 'Pflanze ausgewachsene Bäume auf deinem Hain. Ergänze einen Waldteich, beobachte Schmetterlinge und sammle Eicheln für neue Samenkapseln.',
@@ -2113,24 +2164,24 @@
           phWidgetsKicker: 'Screenshot-Platzhalter',
           phWidgetsTitle: '1-Tap-Trink-Dock & Homescreen-Widgets',
           phWidgetsBody: 'Platzhalter für einen App-Screenshot des Schnellzugriff-Docks und der Android-Homescreen-Widgets.',
-          platLead: 'Waterwoods ist bereits für Android bereit — und wir bringen genau dieses Erlebnis aktuell auch auf iOS.',
+          platLead: 'Bereit für Android – und bald auch mit dem gleichen Erlebnis auf iOS.',
           platAndroidBadge: 'Verfügbar · Ab Android 11',
           platAndroidBody: 'Das volle Erlebnis für Android-Smartphones und -Tablets — flüssig, aufgeräumt und komplett werbefrei.',
-          platAndroidLi1: 'Interaktives 3D-Baumwachstum und dein persönlicher Hain',
-          platAndroidLi2: 'Zwei Homescreen-Widgets für schnelles Eintragen mit einem Tipp',
+          platAndroidLi1: 'Interaktives 3D-Wachstum und dein persönlicher Wald',
+          platAndroidLi2: 'Zwei Homescreen-Widgets für schnelles Eintragen mit einem Fingertipp',
           platAndroidLi3: 'Flexible Erinnerungen mit Ruhezeit & Abend-Hinweis',
           platAndroidLi4: 'Lokale Datenspeicherung mit anonymisierter Backend- & Abo-Verarbeitung',
           platIosBadge: 'In Entwicklung',
           platIosBody: 'Die iOS-Version befindet sich aktuell in aktiver Entwicklung — mit exakt demselben Design, Funktionsumfang und Datenschutz.',
-          platIosLi1: 'Alle 37 Baumarten, Hain-Inseln & das Baum-Fotostudio',
+          platIosLi1: 'Alle Pflanzen, Bäume, Hain-Inseln & das Baum-Fotostudio',
           platIosLi2: 'Gleicher Datenschutz mit lokalen App-Daten, anonymisierter Verarbeitung und ohne Werbung',
           platIosLi3: 'Optimiert für flüssige 3D-Darstellung auf iPhone & iPad',
           platIosLi4: 'Geplant mit nativen iOS-Homescreen-Widgets & dezenten Mitteilungen',
           roadmapTitle: 'Aktueller Stand',
           rmPhase1Tag: 'Basis · Fertig',
-          rmPhase1Text: '3D-Baumwachstum, Tagesziele & Serien',
+          rmPhase1Text: '3D-Wachstum, Tagesziele & Serien',
           rmPhase2Tag: 'Hain & Studio · Fertig',
-          rmPhase2Text: '37 Baumarten, 2 Inseln & Fotostudio',
+          rmPhase2Text: 'Vielfältige Arten, Hain-Inseln & Fotostudio',
           rmPhase3Tag: 'Android · Bereit',
           rmPhase3Text: 'Widgets, Erinnerungen & Backup',
           rmPhase4Tag: 'iOS · In Arbeit',
