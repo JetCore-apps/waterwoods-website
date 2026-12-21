@@ -1497,6 +1497,26 @@
       min-height: 1.2em;
     }
 
+    .platform-card:not(.is-ios) .waitlist-form input {
+      border-color: var(--line-light);
+      background: var(--mist);
+      color: var(--ink);
+    }
+
+    .platform-card:not(.is-ios) .waitlist-form input::placeholder {
+      color: var(--muted-dark);
+    }
+
+    .platform-card:not(.is-ios) .waitlist-form input:focus-visible {
+      outline-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+      background: #ffffff;
+    }
+
+    .platform-card:not(.is-ios) .waitlist-msg {
+      color: var(--accent-dark);
+    }
+
     @media (max-width: 820px) {
       .platforms-grid {
         grid-template-columns: 1fr;
@@ -2050,16 +2070,21 @@
             <span class="status-chip status-ready" data-i18n="androidStatus">Android · Bald bei Google Play</span>
             <h3>Android</h3>
             <p data-i18n="androidBody">Waterwoods erscheint zuerst für Android bei Google Play. Die erste Insel mit 12 Arten ist ab Tag 1 kostenlos dabei.</p>
-            <a class="coming-soon-btn" href="mailto:support@jetcore.de?subject=Waterwoods%20Android%20Launch" style="text-decoration:none;cursor:pointer;">
-              <span data-i18n="androidCta">Zum Start erinnern</span>
-            </a>
+            <form class="waitlist-form" data-waitlist-form data-platform="Android" action="https://formspree.io/f/xoewkrbe" method="POST" novalidate>
+              <input type="hidden" name="platform" value="Android">
+              <label class="sr-only" for="androidWaitlistEmail" data-i18n="waitlistLabel">E-Mail-Adresse</label>
+              <input id="androidWaitlistEmail" name="email" type="email" autocomplete="email" placeholder="deine@mail.de" required data-i18n-placeholder="waitlistPlaceholder">
+              <button type="submit" class="btn btn-dark" data-i18n="waitlistBtn">Erinnern lassen</button>
+            </form>
+            <p class="waitlist-msg" aria-live="polite"></p>
           </article>
 
           <article class="platform-card is-ios reveal">
             <span class="status-chip status-wip" data-i18n="iosStatus">iOS · In Arbeit</span>
             <h3>iOS</h3>
             <p data-i18n="iosBody">Die iOS-Version ist in Entwicklung. Trag dich kurz ein, wenn wir dir zum Start einmalig Bescheid geben dürfen.</p>
-            <form class="waitlist-form" id="iosWaitlistForm" action="https://formspree.io/f/xoewkrbe" method="POST" novalidate>
+            <form class="waitlist-form" id="iosWaitlistForm" data-waitlist-form data-platform="iOS" action="https://formspree.io/f/xoewkrbe" method="POST" novalidate>
+              <input type="hidden" name="platform" value="iOS">
               <label class="sr-only" for="waitlistEmail" data-i18n="waitlistLabel">E-Mail-Adresse</label>
               <input id="waitlistEmail" name="email" type="email" autocomplete="email" placeholder="deine@mail.de" required data-i18n-placeholder="waitlistPlaceholder">
               <button type="submit" class="btn btn-primary" data-i18n="waitlistBtn">Erinnern lassen</button>
@@ -2190,7 +2215,7 @@
           waitlistBtn: 'Erinnern lassen',
           waitlistInvalid: 'Bitte gib eine gültige E-Mail-Adresse ein.',
           waitlistSending: 'Wird eingetragen …',
-          waitlistOk: 'Danke! Du stehst auf der iOS-Warteliste. Wir melden uns einmalig zum Start.',
+          waitlistOk: 'Danke! Du stehst auf der {platform}-Warteliste. Wir melden uns einmalig zum Start.',
           waitlistError: 'Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal oder schreib an support@jetcore.de.',
           footerLegal: 'Impressum',
           footerPrivacy: 'Datenschutz',
@@ -2298,7 +2323,7 @@
           waitlistBtn: 'Remind me',
           waitlistInvalid: 'Please enter a valid email address.',
           waitlistSending: 'Joining…',
-          waitlistOk: 'Thanks! You’re on the iOS waitlist. We’ll send one note when it launches.',
+          waitlistOk: 'Thanks! You’re on the {platform} waitlist. We’ll send one note when it launches.',
           waitlistError: 'Something went wrong. Please try again in a moment or email support@jetcore.de.',
           footerLegal: 'Legal Notice',
           footerPrivacy: 'Privacy',
@@ -2414,43 +2439,45 @@
       }, { passive: true });
       updateHeader();
 
-      // iOS Waitlist (Formspree AJAX with progressive-enhancement POST fallback)
+      // Waitlists for Android & iOS (Formspree AJAX with progressive-enhancement POST fallback)
       const WAITLIST_ENDPOINT = 'https://formspree.io/f/xoewkrbe';
-      const form = document.getElementById('iosWaitlistForm');
-      const emailInput = document.getElementById('waitlistEmail');
-      const submitBtn = form.querySelector('button[type="submit"]');
-      const msg = document.getElementById('waitlistMsg');
+      document.querySelectorAll('[data-waitlist-form]').forEach((form) => {
+        const platform = form.getAttribute('data-platform') || 'Waterwoods';
+        const emailInput = form.querySelector('input[type="email"]');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const msg = form.nextElementSibling;
 
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = emailInput.value.trim();
-        const dict = I18N[currentLang];
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          msg.textContent = dict.waitlistInvalid;
-          emailInput.setAttribute('aria-invalid', 'true');
-          emailInput.focus();
-          return;
-        }
-        emailInput.removeAttribute('aria-invalid');
-        submitBtn.disabled = true;
-        msg.textContent = dict.waitlistSending;
-        try {
-          const res = await fetch(WAITLIST_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ email, platform: 'iOS', lang: currentLang })
-          });
-          if (res.ok) {
-            msg.textContent = dict.waitlistOk;
-            form.reset();
-          } else {
-            msg.textContent = dict.waitlistError;
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = emailInput.value.trim();
+          const dict = I18N[currentLang];
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            msg.textContent = dict.waitlistInvalid;
+            emailInput.setAttribute('aria-invalid', 'true');
+            emailInput.focus();
+            return;
           }
-        } catch {
-          msg.textContent = dict.waitlistError;
-        } finally {
-          submitBtn.disabled = false;
-        }
+          emailInput.removeAttribute('aria-invalid');
+          submitBtn.disabled = true;
+          msg.textContent = dict.waitlistSending;
+          try {
+            const res = await fetch(WAITLIST_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ email, platform, lang: currentLang })
+            });
+            if (res.ok) {
+              msg.textContent = dict.waitlistOk.replace('{platform}', platform);
+              form.reset();
+            } else {
+              msg.textContent = dict.waitlistError;
+            }
+          } catch {
+            msg.textContent = dict.waitlistError;
+          } finally {
+            submitBtn.disabled = false;
+          }
+        });
       });
     })();
   </script>
