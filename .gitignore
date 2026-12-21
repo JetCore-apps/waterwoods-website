@@ -1,0 +1,4 @@
+# Local agent skills & QA artifacts (keep out of GitHub Pages deploy)
+.agents/
+.jury/
+.shots/
