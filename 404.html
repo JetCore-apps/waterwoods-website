@@ -50,10 +50,20 @@
       font-size: 0.875rem;
       font-weight: 600;
       text-decoration: none;
-      transform: translateY(-160%);
-      transition: transform 0.2s ease;
+      opacity: 0;
+      pointer-events: none;
+      clip-path: inset(50%);
+      transform: translateY(-10px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
     }
-    .skip-link:focus-visible { transform: translateY(0); outline: 2px solid #eef5f2; outline-offset: 3px; }
+    .skip-link:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+      clip-path: none;
+      transform: translateY(0);
+      outline: 2px solid #eef5f2;
+      outline-offset: 2px;
+    }
     main {
       max-width: 480px;
       width: 100%;
