@@ -259,6 +259,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
       min-height: 40px;
       padding: 4px 2px;
       text-decoration: none;
@@ -267,6 +268,7 @@
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
+      white-space: nowrap;
       transition: transform 0.3s var(--ease-soft);
     }
 
@@ -319,6 +321,7 @@
     .nav-right {
       display: flex;
       align-items: center;
+      flex-shrink: 0;
       gap: 8px;
     }
 
@@ -360,18 +363,22 @@
       .lang-btn:hover {
         transform: translateY(-1px);
       }
+
       .lang-btn.is-active:hover {
         background: var(--ink-light);
         color: var(--stage);
         transform: translateY(-1px) scale(1.04);
       }
+
       .site-header.is-light .lang-btn.is-active:hover {
         background: var(--accent-dark);
         color: var(--mist);
       }
+
       .lang-btn:not(.is-active):hover {
         background: rgba(94, 234, 212, 0.16);
       }
+
       .site-header.is-light .lang-btn:not(.is-active):hover {
         background: rgba(11, 31, 36, 0.1);
       }
@@ -408,10 +415,12 @@
         background: rgba(94, 234, 212, 0.14);
         border-color: var(--accent);
       }
+
       .menu-btn:hover span:last-child {
         width: 12px;
         transform: translateX(3px);
       }
+
       .site-header.is-light .menu-btn:hover {
         background: rgba(11, 31, 36, 0.08);
         border-color: var(--ink);
@@ -431,8 +440,58 @@
       .nav-links {
         display: none;
       }
+
       .menu-btn {
         display: inline-flex;
+      }
+    }
+
+    @media (max-width: 520px) {
+      :root {
+        --wrap: calc(100% - 28px);
+      }
+
+      .nav-inner {
+        gap: 8px;
+      }
+
+      .brand {
+        gap: 7px;
+        font-size: 0.98rem;
+        letter-spacing: 0.08em;
+      }
+
+      .brand img {
+        width: 24px;
+        height: 24px;
+      }
+
+      .nav-right {
+        gap: 6px;
+      }
+
+      .lang-btn {
+        min-width: 32px;
+        min-height: 30px;
+        padding: 0 8px;
+        font-size: 0.7rem;
+      }
+
+      .menu-btn {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .brand {
+        font-size: 0.88rem;
+        letter-spacing: 0.06em;
+      }
+
+      .brand img {
+        width: 22px;
+        height: 22px;
       }
     }
 
@@ -543,9 +602,11 @@
       .btn:hover {
         transform: translateY(-2px);
       }
+
       .btn:hover::before {
         transform: translateY(0);
       }
+
       .btn:hover .arrow {
         transform: translateX(4px);
       }
@@ -583,6 +644,7 @@
         background-size: 100% 2px;
         transform: translateY(-1px);
       }
+
       .text-link:hover .arrow {
         transform: translateX(5px);
       }
@@ -629,26 +691,43 @@
         clip-path: inset(10% 14% 10% 14% round 120px);
         transform: scale(0.94);
       }
+
       to {
         clip-path: inset(0% 0% 0% 0% round 32px);
         transform: scale(1);
       }
     }
 
-    .hero-copy > * {
+    .hero-copy>* {
       animation: heroTextRise 0.55s var(--ease-out) both;
     }
-    .hero-copy > *:nth-child(1) { animation-delay: 0.04s; }
-    .hero-copy > *:nth-child(2) { animation-delay: 0.08s; }
-    .hero-copy > *:nth-child(3) { animation-delay: 0.12s; }
-    .hero-copy > *:nth-child(4) { animation-delay: 0.16s; }
-    .hero-copy > *:nth-child(5) { animation-delay: 0.2s; }
+
+    .hero-copy>*:nth-child(1) {
+      animation-delay: 0.04s;
+    }
+
+    .hero-copy>*:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+
+    .hero-copy>*:nth-child(3) {
+      animation-delay: 0.12s;
+    }
+
+    .hero-copy>*:nth-child(4) {
+      animation-delay: 0.16s;
+    }
+
+    .hero-copy>*:nth-child(5) {
+      animation-delay: 0.2s;
+    }
 
     @keyframes heroTextRise {
       from {
         opacity: 0.92;
         transform: translateY(10px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -689,25 +768,83 @@
       animation: driftMote 8s ease-in-out infinite;
     }
 
-    .mote:nth-child(1) { top: 22%; left: 18%; animation-delay: 0s; animation-duration: 9s; }
-    .mote:nth-child(2) { top: 64%; left: 78%; width: 4px; height: 4px; animation-delay: -2.5s; animation-duration: 7.5s; }
-    .mote:nth-child(3) { top: 38%; left: 82%; animation-delay: -5s; animation-duration: 10s; }
-    .mote:nth-child(4) { top: 76%; left: 26%; width: 3px; height: 3px; animation-delay: -1.4s; animation-duration: 11s; }
-    .mote:nth-child(5) { top: 16%; left: 66%; width: 4px; height: 4px; animation-delay: -3.7s; animation-duration: 8.5s; }
+    .mote:nth-child(1) {
+      top: 22%;
+      left: 18%;
+      animation-delay: 0s;
+      animation-duration: 9s;
+    }
+
+    .mote:nth-child(2) {
+      top: 64%;
+      left: 78%;
+      width: 4px;
+      height: 4px;
+      animation-delay: -2.5s;
+      animation-duration: 7.5s;
+    }
+
+    .mote:nth-child(3) {
+      top: 38%;
+      left: 82%;
+      animation-delay: -5s;
+      animation-duration: 10s;
+    }
+
+    .mote:nth-child(4) {
+      top: 76%;
+      left: 26%;
+      width: 3px;
+      height: 3px;
+      animation-delay: -1.4s;
+      animation-duration: 11s;
+    }
+
+    .mote:nth-child(5) {
+      top: 16%;
+      left: 66%;
+      width: 4px;
+      height: 4px;
+      animation-delay: -3.7s;
+      animation-duration: 8.5s;
+    }
 
     @keyframes floatIsland {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-9px);
+      }
     }
 
     @keyframes breatheImage {
-      0%, 100% { transform: scale(1.03); }
-      50% { transform: scale(1.065); }
+
+      0%,
+      100% {
+        transform: scale(1.03);
+      }
+
+      50% {
+        transform: scale(1.065);
+      }
     }
 
     @keyframes driftMote {
-      0%, 100% { transform: translate(0, 0) scale(0.9); opacity: 0.25; }
-      50% { transform: translate(8px, -18px) scale(1.25); opacity: 0.9; }
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(0.9);
+        opacity: 0.25;
+      }
+
+      50% {
+        transform: translate(8px, -18px) scale(1.25);
+        opacity: 0.9;
+      }
     }
 
     .hero-copy {
@@ -813,6 +950,7 @@
         color: var(--accent);
         transform: translateX(-50%) translateY(3px);
       }
+
       .scroll-cue:hover .scroll-cue-line {
         transform: scaleY(1.35);
       }
@@ -824,28 +962,35 @@
         min-height: auto;
         padding: calc(var(--nav-h) + 16px) 0 40px;
       }
+
       .hero-grid {
         grid-template-columns: 1fr;
         gap: 22px;
       }
+
       .hero-stage {
         width: min(268px, 72vw);
         border-radius: 24px;
       }
+
       .hero-copy {
         text-align: center;
         margin-inline: auto;
       }
+
       .hero-kicker {
         justify-content: center;
       }
+
       .hero-lead {
         margin-inline: auto;
       }
+
       .hero-actions,
       .hero-fact {
         justify-content: center;
       }
+
       .scroll-cue {
         display: none;
       }
@@ -953,7 +1098,8 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 2.3rem;
       line-height: 1;
-      color: var(--muted-dark); /* AA >= 5.5:1 on #dce7e2 */
+      color: var(--muted-dark);
+      /* AA >= 5.5:1 on #dce7e2 */
       font-variant-numeric: tabular-nums;
     }
 
@@ -1005,6 +1151,7 @@
       .ritual-layout {
         grid-template-columns: 1fr;
       }
+
       .step-card {
         grid-template-columns: 48px minmax(0, 1fr);
         padding: 22px 20px;
@@ -1230,25 +1377,21 @@
       padding: 28px 20px;
       min-height: 220px;
       border-radius: var(--radius-md);
-      background: repeating-linear-gradient(
-        -45deg,
-        rgba(11, 31, 36, 0.03),
-        rgba(11, 31, 36, 0.03) 10px,
-        rgba(15, 118, 110, 0.045) 10px,
-        rgba(15, 118, 110, 0.045) 20px
-      );
+      background: repeating-linear-gradient(-45deg,
+          rgba(11, 31, 36, 0.03),
+          rgba(11, 31, 36, 0.03) 10px,
+          rgba(15, 118, 110, 0.045) 10px,
+          rgba(15, 118, 110, 0.045) 20px);
       border: 1.5px dashed rgba(15, 118, 110, 0.45);
       color: var(--ink);
     }
 
     .theme-dark .shot-placeholder {
-      background: repeating-linear-gradient(
-        -45deg,
-        rgba(238, 245, 242, 0.02),
-        rgba(238, 245, 242, 0.02) 10px,
-        rgba(94, 234, 212, 0.045) 10px,
-        rgba(94, 234, 212, 0.045) 20px
-      );
+      background: repeating-linear-gradient(-45deg,
+          rgba(238, 245, 242, 0.02),
+          rgba(238, 245, 242, 0.02) 10px,
+          rgba(94, 234, 212, 0.045) 10px,
+          rgba(94, 234, 212, 0.045) 20px);
       border-color: rgba(94, 234, 212, 0.42);
       color: var(--ink-light);
     }
@@ -1290,6 +1433,7 @@
       .islands-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
       .island-card,
       .island-card.is-featured,
       .island-card:nth-child(2) {
@@ -1360,13 +1504,16 @@
     }
 
     @media (max-width: 820px) {
+
       .mascot-row,
       .missing-extra {
         grid-template-columns: 1fr;
       }
+
       .mascot-card {
         padding: 22px 20px;
       }
+
       .mascot-card img {
         height: 150px;
       }
@@ -1521,6 +1668,7 @@
       .platforms-grid {
         grid-template-columns: 1fr;
       }
+
       .waitlist-form {
         flex-direction: column;
       }
@@ -1595,19 +1743,22 @@
       html {
         scroll-behavior: auto;
       }
+
       .hero-stage,
       .hero-stage img,
-      .hero-copy > *,
+      .hero-copy>*,
       .mote {
         animation: none !important;
         clip-path: none !important;
         opacity: 1 !important;
         transform: none !important;
       }
+
       .js-ready .reveal:not(.is-visible) {
         opacity: 1;
         transform: none;
       }
+
       .btn,
       .btn::before,
       .nav-link,
@@ -1645,7 +1796,8 @@
           <button type="button" class="lang-btn is-active" data-lang="de" aria-pressed="true">DE</button>
         </div>
 
-        <button type="button" class="menu-btn" id="menuBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileDrawer">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Menü öffnen" aria-expanded="false"
+          aria-controls="mobileDrawer">
           <span></span>
           <span></span>
         </button>
@@ -1657,7 +1809,6 @@
     <a href="#ritual" data-drawer-link data-i18n="navRitual">Prinzip</a>
     <a href="#app" data-drawer-link data-i18n="navApp">Die App</a>
     <a href="#inseln" data-drawer-link data-i18n="navIslands">Inseln</a>
-    <a href="#begleiter" data-drawer-link data-i18n="navMascot">Begleiter</a>
     <a href="#platforms" data-drawer-link data-i18n="navPlatforms">Android &amp; iOS</a>
   </nav>
 
@@ -1666,13 +1817,8 @@
     <section class="hero" id="top" data-theme="dark">
       <div class="wrap hero-grid">
         <div class="hero-stage" id="heroStage">
-          <img
-            src="./assets/media/tree-island-poster.webp"
-            width="1080"
-            height="1330"
-            fetchpriority="high"
-            decoding="async"
-            alt="Leuchtende schwimmende Bauminsel in Waterwoods unter dem Mondlicht"
+          <img src="./assets/media/tree-island-poster.webp" width="1080" height="1330" fetchpriority="high"
+            decoding="async" alt="Leuchtende schwimmende Bauminsel in Waterwoods unter dem Mondlicht"
             data-i18n-alt="heroImgAlt">
           <div class="motes" aria-hidden="true">
             <span class="mote"></span>
@@ -1687,7 +1833,8 @@
           <div class="hero-kicker" data-i18n="heroKicker">Wassertracker mit eigenem Hain</div>
           <h1 class="hero-title">Waterwoods</h1>
           <p class="hero-lead" data-i18n="heroLead">
-            Für alle, die im Fokus-Tunnel ständig vergessen zu trinken: Mit jedem Glas wächst dein eigener Hain über fünf Inseln.
+            Für alle, die im Fokus-Tunnel ständig vergessen zu trinken: Mit jedem Glas wächst dein eigener Hain über
+            fünf Inseln.
           </p>
 
           <div class="hero-actions">
@@ -1724,7 +1871,8 @@
             <h2 class="section-title" data-i18n="ritualTitle">Trinken mit sichtbarem Fortschritt.</h2>
           </div>
           <p class="section-desc" data-i18n="ritualDesc">
-            Zahlen verliert man nach drei Tagen aus dem Blick. Wenn mit jedem Glas ein Baum wächst, bleibst du ganz von selbst dran.
+            Zahlen verliert man nach drei Tagen aus dem Blick. Wenn mit jedem Glas ein Baum wächst, bleibst du ganz von
+            selbst dran.
           </p>
         </div>
 
@@ -1734,7 +1882,8 @@
               <div class="step-num">01</div>
               <div>
                 <h3 data-i18n="step1Title">Mit einem Tipp loggen</h3>
-                <p data-i18n="step1Body">Wähle dein Lieblingsgefäß und trage jeden Schluck in Sekunden ein. Kein umständliches Suchen, keine Werbung.</p>
+                <p data-i18n="step1Body">Wähle dein Lieblingsgefäß und trage jeden Schluck in Sekunden ein. Kein
+                  umständliches Suchen, keine Werbung.</p>
               </div>
             </article>
 
@@ -1742,7 +1891,7 @@
               <div class="step-num">02</div>
               <div>
                 <h3 data-i18n="step2Title">Dein eigenes Tempo wählen</h3>
-                <p data-i18n="step2Body">Tages-Pflanze (1 Ziel), Wochen-Baum (7 Ziele) oder Lebensbaum (20 Ziele). Kein Bestrafungs-Stress: Bäume sterben nie, sondern ruhen nur bis zum nächsten Glas.</p>
+                <p data-i18n="step2Body">Tages-Pflanze (1 Ziel), Wochen-Baum (7 Ziele) oder Lebensbaum (20 Ziele).</p>
               </div>
             </article>
 
@@ -1750,22 +1899,18 @@
               <div class="step-num">03</div>
               <div>
                 <h3 data-i18n="step3Title">Ein wachsender Hain</h3>
-                <p data-i18n="step3Body">Abgeschlossene Gewächse pflanzt du auf deine Insel. Mit der Zeit entstehen Moossteine, Wildblumen, Glühwürmchen und sogar ein fließender Wasserfall.</p>
+                <p data-i18n="step3Body">Abgeschlossene Gewächse pflanzt du auf deine Insel.</p>
               </div>
             </article>
           </div>
 
           <aside class="ritual-mascot reveal">
-            <img
-              src="./assets/media/mascot-waving.webp"
-              width="462"
-              height="520"
-              loading="lazy"
-              decoding="async"
+            <img src="./assets/media/mascot-waving.webp" width="462" height="520" loading="lazy" decoding="async"
               alt="Das freundliche Eichhörnchen-Maskottchen von Waterwoods winkt mit einer Wasserflasche"
               data-i18n-alt="mascotWaveAlt">
             <strong data-i18n="mascotIntroTitle">Immer an deiner Seite</strong>
-            <span data-i18n="mascotIntroBody">Unser Eichhörnchen begrüßt dich morgens, feiert dein Tagesziel und schenkt dir alle drei Tage neue Mystery Seeds.</span>
+            <span data-i18n="mascotIntroBody">Dein Eichhörnchen begrüßt dich morgens, feiert dein Tagesziel und findet
+              neue Pflanzen-Samen.</span>
           </aside>
         </div>
       </div>
@@ -1780,24 +1925,18 @@
             <h2 class="section-title" data-i18n="appTitle">Ruhige Atmosphäre, klares Design.</h2>
           </div>
           <p class="section-desc" data-i18n="appDesc">
-            Drei Ansichten direkt aus der aktuellen Android-Version: deine wachsende Eiche, die Blaufichte auf ihrer Insel und die Gefäßauswahl mit einem Tipp.
+            Drei Ansichten direkt aus der aktuellen Android-Version: deine wachsende Eiche, die Blaufichte auf ihrer
+            Insel und die Gefäßauswahl mit einem Tipp.
           </p>
         </div>
 
         <div class="screens-grid">
           <article class="screen-card reveal">
             <div class="phone-frame">
-              <img
-                class="js-locale-img"
-                data-de="./assets/media/app-oak-de.webp"
-                data-en="./assets/media/app-oak-en.webp"
-                src="./assets/media/app-oak-de.webp"
-                width="519"
-                height="1080"
-                loading="lazy"
-                decoding="async"
-                alt="Waterwoods App-Ansicht mit wachsender Eiche bei 80 Prozent Tagesziel"
-                data-i18n-alt="screenOakAlt">
+              <img class="js-locale-img" data-de="./assets/media/app-oak-de.webp"
+                data-en="./assets/media/app-oak-en.webp" src="./assets/media/app-oak-de.webp" width="519" height="1080"
+                loading="lazy" decoding="async"
+                alt="Waterwoods App-Ansicht mit wachsender Eiche bei 80 Prozent Tagesziel" data-i18n-alt="screenOakAlt">
             </div>
             <div class="screen-meta">
               <h3 data-i18n="screenOakTitle">Deine Eiche wächst mit</h3>
@@ -1807,36 +1946,23 @@
 
           <article class="screen-card reveal">
             <div class="phone-frame">
-              <img
-                class="js-locale-img"
-                data-de="./assets/media/app-spruce-de.webp"
-                data-en="./assets/media/app-spruce-en.webp"
-                src="./assets/media/app-spruce-de.webp"
-                width="498"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-                alt="Waterwoods App-Ansicht mit Blaufichte auf schwimmender Insel"
-                data-i18n-alt="screenSpruceAlt">
+              <img class="js-locale-img" data-de="./assets/media/app-spruce-de.webp"
+                data-en="./assets/media/app-spruce-en.webp" src="./assets/media/app-spruce-de.webp" width="498"
+                height="1024" loading="lazy" decoding="async"
+                alt="Waterwoods App-Ansicht mit Blaufichte auf schwimmender Insel" data-i18n-alt="screenSpruceAlt">
             </div>
             <div class="screen-meta">
               <h3 data-i18n="screenSpruceTitle">Eigener Charakter pro Art</h3>
-              <p data-i18n="screenSpruceBody">Jeder Baum und jede Blume sieht anders aus, von der Birke bis zur Blaufichte.</p>
+              <p data-i18n="screenSpruceBody">Jeder Baum und jede Blume sieht anders aus, von der Birke bis zur
+                Blaufichte.</p>
             </div>
           </article>
 
           <article class="screen-card reveal">
             <div class="phone-frame">
-              <img
-                class="js-locale-img"
-                data-de="./assets/media/app-vessels-de.webp"
-                data-en="./assets/media/app-vessels-en.webp"
-                src="./assets/media/app-vessels-de.webp"
-                width="530"
-                height="1080"
-                loading="lazy"
-                decoding="async"
-                alt="Schnelle Gefäßauswahl in der Waterwoods App"
+              <img class="js-locale-img" data-de="./assets/media/app-vessels-de.webp"
+                data-en="./assets/media/app-vessels-en.webp" src="./assets/media/app-vessels-de.webp" width="530"
+                height="1080" loading="lazy" decoding="async" alt="Schnelle Gefäßauswahl in der Waterwoods App"
                 data-i18n-alt="screenVesselsAlt">
             </div>
             <div class="screen-meta">
@@ -1849,15 +1975,18 @@
         <div class="features-strip">
           <article class="feature-pill reveal">
             <h3 data-i18n="feat1Title">Immer im Blick, ob du auf Kurs bist</h3>
-            <p data-i18n="feat1Body">Dir wird laufend angezeigt, ob du gut auf Kurs für dein heutiges Tagesziel liegst.</p>
+            <p data-i18n="feat1Body">Dir wird laufend angezeigt, ob du gut auf Kurs für dein heutiges Tagesziel liegst.
+            </p>
           </article>
           <article class="feature-pill reveal">
             <h3 data-i18n="feat2Title">Health Connect &amp; Sport</h3>
-            <p data-i18n="feat2Body">Bei Training und erhöhter Aktivität rechnet Waterwoods deinen höheren Bedarf direkt aufs Ziel an.</p>
+            <p data-i18n="feat2Body">Bei Training und erhöhter Aktivität rechnet Waterwoods deinen höheren Bedarf direkt
+              aufs Ziel an.</p>
           </article>
           <article class="feature-pill reveal">
             <h3 data-i18n="feat3Title">Intelligente Erinnerungen</h3>
-            <p data-i18n="feat3Body">Benachrichtigungen orientieren sich an deiner Aktivität statt an sturen festen Zeiten.</p>
+            <p data-i18n="feat3Body">Benachrichtigungen orientieren sich an deiner Aktivität statt an sturen festen
+              Zeiten.</p>
           </article>
           <article class="feature-pill reveal">
             <h3 data-i18n="feat4Title">Widgets in mehreren Größen</h3>
@@ -1876,7 +2005,8 @@
             <h2 class="section-title" data-i18n="islandsTitle">Eine kleine botanische Weltreise.</h2>
           </div>
           <p class="section-desc" data-i18n="islandsDesc">
-            Fünf eigene Landschaften vom gemäßigten Wald bis zur Savanne: jede mit ihren eigenen Bäumen, Blumen und Lichtstimmungen.
+            Fünf eigene Landschaften vom gemäßigten Wald bis zur Savanne: jede mit ihren eigenen Bäumen, Blumen und
+            Lichtstimmungen.
           </p>
         </div>
 
@@ -1885,19 +2015,28 @@
             <div class="island-head">
               <span class="island-num-wrap">
                 <svg class="tree-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M6.4,15.0 C3.9,15.0 2.6,13.1 3.1,10.9 C3.4,9.4 4.5,8.4 5.9,8.1 C6.2,5.9 8.1,4.4 10.4,4.4 C11.1,3.6 12.9,3.6 13.6,4.4 C15.9,4.4 17.8,5.9 18.1,8.1 C19.5,8.4 20.6,9.4 20.9,10.9 C21.4,13.1 20.1,15.0 17.6,15.0 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M10.4,14.8 L13.6,14.8 C13.7,17.6 14.3,19.8 15.6,21.1 L8.4,21.1 C9.7,19.8 10.3,17.6 10.4,14.8 Z" fill="currentColor" fill-opacity="0.24"/>
-                  <path d="M8.5,21.1 C9.8,19.8 10.4,17.6 10.5,14.8 L10.5,13.6 M15.5,21.1 C14.2,19.8 13.6,17.6 13.5,14.8 L13.5,13.6 M7.6,21.1 L16.4,21.1 M12.0,14.4 L12.0,11.6 M12.0,13.4 L9.1,10.9 M12.0,13.4 L14.9,10.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path
+                    d="M6.4,15.0 C3.9,15.0 2.6,13.1 3.1,10.9 C3.4,9.4 4.5,8.4 5.9,8.1 C6.2,5.9 8.1,4.4 10.4,4.4 C11.1,3.6 12.9,3.6 13.6,4.4 C15.9,4.4 17.8,5.9 18.1,8.1 C19.5,8.4 20.6,9.4 20.9,10.9 C21.4,13.1 20.1,15.0 17.6,15.0 Z"
+                    fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path
+                    d="M10.4,14.8 L13.6,14.8 C13.7,17.6 14.3,19.8 15.6,21.1 L8.4,21.1 C9.7,19.8 10.3,17.6 10.4,14.8 Z"
+                    fill="currentColor" fill-opacity="0.24" />
+                  <path
+                    d="M8.5,21.1 C9.8,19.8 10.4,17.6 10.5,14.8 L10.5,13.6 M15.5,21.1 C14.2,19.8 13.6,17.6 13.5,14.8 L13.5,13.6 M7.6,21.1 L16.4,21.1 M12.0,14.4 L12.0,11.6 M12.0,13.4 L9.1,10.9 M12.0,13.4 L14.9,10.9"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 <span class="island-num">01</span>
               </span>
               <span class="badge badge-free" data-i18n="badgeFree">Free · Ab Tag 1</span>
             </div>
             <h3 data-i18n="island1Title">Gemäßigter Wald</h3>
-            <p data-i18n="island1Body">Deine Start-Insel mit 12 kuratierten Arten: Eiche, Birke, Ahorn, Trauerweide, Apfelbaum, Goldregen sowie 6 Blumen und Farnen.</p>
+            <p data-i18n="island1Body">Deine Start-Insel mit 12 kuratierten Arten: Eiche, Birke, Ahorn, Trauerweide,
+              Apfelbaum, Goldregen sowie 6 Blumen und Farnen.</p>
             <div class="shot-placeholder">
               <span class="shot-tag" data-i18n="phTag">Vorschau folgt</span>
-              <span class="shot-spec" data-i18n="phIsland1">Mit Fluss, Wasserfall und Platz für deinen ersten wachsenden Hain.</span>
+              <span class="shot-spec" data-i18n="phIsland1">Mit Fluss, Wasserfall und Platz für deinen ersten wachsenden
+                Hain.</span>
             </div>
           </article>
 
@@ -1905,18 +2044,24 @@
             <div class="island-head">
               <span class="island-num-wrap">
                 <svg class="tree-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12.0,2.2 L15.4,7.0 L13.6,7.0 L17.0,11.2 L14.8,11.2 L18.4,15.0 L15.8,15.0 L19.6,18.4 L4.4,18.4 L8.2,15.0 L5.6,15.0 L9.2,11.2 L7.0,11.2 L10.4,7.0 L8.6,7.0 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M12.0,18.4 L12.0,21.1 M9.2,21.1 L14.8,21.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path
+                    d="M12.0,2.2 L15.4,7.0 L13.6,7.0 L17.0,11.2 L14.8,11.2 L18.4,15.0 L15.8,15.0 L19.6,18.4 L4.4,18.4 L8.2,15.0 L5.6,15.0 L9.2,11.2 L7.0,11.2 L10.4,7.0 L8.6,7.0 Z"
+                    fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M12.0,18.4 L12.0,21.1 M9.2,21.1 L14.8,21.1" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 <span class="island-num">02</span>
               </span>
               <span class="badge badge-pro" data-i18n="badgePro2">Pro · 20 Punkte</span>
             </div>
             <h3 data-i18n="island2Title">Alpines Hochland</h3>
-            <p data-i18n="island2Body">Kühle Bergluft, Nadelbäume wie Blaufichte und Bergkiefer sowie Alpenrosen und Edelweiß.</p>
+            <p data-i18n="island2Body">Kühle Bergluft, Nadelbäume wie Blaufichte und Bergkiefer sowie Alpenrosen und
+              Edelweiß.</p>
             <div class="shot-placeholder">
               <span class="shot-tag" data-i18n="phTag">Vorschau folgt</span>
-              <span class="shot-spec" data-i18n="phIsland2">Nadelbäume, Bergkiefern und hochalpine Blüten im klaren Berglicht.</span>
+              <span class="shot-spec" data-i18n="phIsland2">Nadelbäume, Bergkiefern und hochalpine Blüten im klaren
+                Berglicht.</span>
             </div>
           </article>
 
@@ -1924,18 +2069,25 @@
             <div class="island-head">
               <span class="island-num-wrap">
                 <svg class="tree-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M5.8,13.6 C3.6,13.6 2.8,11.8 3.6,9.8 C4.2,8.2 5.6,7.4 7.2,7.2 C8.0,5.2 10.0,4.2 12.2,4.4 C14.6,4.6 16.4,5.8 17.0,7.6 C18.8,7.8 20.4,9.0 20.6,10.8 C20.8,12.4 19.6,13.6 17.8,13.6 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M9.4,21.1 C10.4,19.0 9.6,17.2 11.0,15.6 C12.0,14.4 11.4,13.8 10.6,13.6 M14.6,21.1 C13.2,19.4 14.2,17.4 12.8,15.6 C12.2,14.8 13.0,14.0 14.0,13.6 M7.6,21.1 L16.4,21.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path
+                    d="M5.8,13.6 C3.6,13.6 2.8,11.8 3.6,9.8 C4.2,8.2 5.6,7.4 7.2,7.2 C8.0,5.2 10.0,4.2 12.2,4.4 C14.6,4.6 16.4,5.8 17.0,7.6 C18.8,7.8 20.4,9.0 20.6,10.8 C20.8,12.4 19.6,13.6 17.8,13.6 Z"
+                    fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path
+                    d="M9.4,21.1 C10.4,19.0 9.6,17.2 11.0,15.6 C12.0,14.4 11.4,13.8 10.6,13.6 M14.6,21.1 C13.2,19.4 14.2,17.4 12.8,15.6 C12.2,14.8 13.0,14.0 14.0,13.6 M7.6,21.1 L16.4,21.1"
+                    stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 <span class="island-num">03</span>
               </span>
               <span class="badge badge-pro" data-i18n="badgePro3">Pro · 45 Punkte</span>
             </div>
             <h3 data-i18n="island3Title">Mediterrane Sonne</h3>
-            <p data-i18n="island3Body">Warme Hügel und Küstenhaine mit Pinien, Oliven- und Zitronenbäumen sowie duftendem Lavendel.</p>
+            <p data-i18n="island3Body">Warme Hügel und Küstenhaine mit Pinien, Oliven- und Zitronenbäumen sowie
+              duftendem Lavendel.</p>
             <div class="shot-placeholder">
               <span class="shot-tag" data-i18n="phTag">Vorschau folgt</span>
-              <span class="shot-spec" data-i18n="phIsland3">Warmes Tageslicht, Olivenbäume, Zitronen und blühender Lavendel.</span>
+              <span class="shot-spec" data-i18n="phIsland3">Warmes Tageslicht, Olivenbäume, Zitronen und blühender
+                Lavendel.</span>
             </div>
           </article>
 
@@ -1943,21 +2095,28 @@
             <div class="island-head">
               <span class="island-num-wrap">
                 <svg class="tree-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M5.2,12.6 C3.2,12.6 2.6,10.6 3.6,9.2 C4.3,8.2 5.4,7.8 6.4,7.7 C7.1,5.4 9.3,4.0 11.8,4.2 C14.1,4.4 15.8,5.6 16.5,7.2 C18.2,7.0 20.2,8.1 20.6,9.8 C21.0,11.4 19.6,12.6 17.8,12.6 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M9.6,21.1 C9.8,17.8 11.4,15.6 12.1,12.6 M11.3,15.2 Q8.8,14.2 7.2,12.6 M11.9,13.8 Q14.2,13.2 15.8,12.6 M7.4,21.1 L13.4,21.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="18.4" cy="15.2" r="0.9" fill="currentColor"/>
-                  <circle cx="16.0" cy="17.6" r="0.8" fill="currentColor"/>
-                  <circle cx="19.6" cy="18.6" r="0.8" fill="currentColor"/>
+                  <path
+                    d="M5.2,12.6 C3.2,12.6 2.6,10.6 3.6,9.2 C4.3,8.2 5.4,7.8 6.4,7.7 C7.1,5.4 9.3,4.0 11.8,4.2 C14.1,4.4 15.8,5.6 16.5,7.2 C18.2,7.0 20.2,8.1 20.6,9.8 C21.0,11.4 19.6,12.6 17.8,12.6 Z"
+                    fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path
+                    d="M9.6,21.1 C9.8,17.8 11.4,15.6 12.1,12.6 M11.3,15.2 Q8.8,14.2 7.2,12.6 M11.9,13.8 Q14.2,13.2 15.8,12.6 M7.4,21.1 L13.4,21.1"
+                    stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="18.4" cy="15.2" r="0.9" fill="currentColor" />
+                  <circle cx="16.0" cy="17.6" r="0.8" fill="currentColor" />
+                  <circle cx="19.6" cy="18.6" r="0.8" fill="currentColor" />
                 </svg>
                 <span class="island-num">04</span>
               </span>
               <span class="badge badge-pro" data-i18n="badgePro4">Pro · 80 Punkte</span>
             </div>
             <h3 data-i18n="island4Title">Blütental</h3>
-            <p data-i18n="island4Body">Eine ruhige Oase aus Sakura-Kirschblüten, Blauregen, Magnolien, Bambus und Heiligem Lotus.</p>
+            <p data-i18n="island4Body">Eine ruhige Oase aus Sakura-Kirschblüten, Blauregen, Magnolien, Bambus und
+              Heiligem Lotus.</p>
             <div class="shot-placeholder">
               <span class="shot-tag" data-i18n="phTag">Vorschau folgt</span>
-              <span class="shot-spec" data-i18n="phIsland4">Sakura-Kirschblüten, Blauregen und ein stiller Wasserlauf.</span>
+              <span class="shot-spec" data-i18n="phIsland4">Sakura-Kirschblüten, Blauregen und ein stiller
+                Wasserlauf.</span>
             </div>
           </article>
 
@@ -1965,95 +2124,35 @@
             <div class="island-head">
               <span class="island-num-wrap">
                 <svg class="tree-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M5.6,8.0 C3.6,8.0 2.8,6.6 3.8,5.4 C4.5,4.6 6.0,4.5 7.2,4.9 C8.2,3.6 10.2,3.2 12.0,3.2 C13.8,3.2 15.8,3.6 16.8,4.9 C18.0,4.5 19.5,4.6 20.2,5.4 C21.2,6.6 20.4,8.0 18.4,8.0 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M9.0,10.6 L15.0,10.6 C16.0,13.6 16.6,17.4 16.2,21.1 L7.8,21.1 C7.4,17.4 8.0,13.6 9.0,10.6 Z" fill="currentColor" fill-opacity="0.24"/>
-                  <path d="M9.0,10.6 L6.2,8.0 M11.2,10.4 L10.2,8.0 M12.8,10.4 L13.8,8.0 M15.0,10.6 L17.8,8.0 M9.0,10.6 C8.0,13.6 7.4,17.4 7.8,21.1 M15.0,10.6 C16.0,13.6 16.6,17.4 16.2,21.1 M6.4,21.1 L17.6,21.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path
+                    d="M5.6,8.0 C3.6,8.0 2.8,6.6 3.8,5.4 C4.5,4.6 6.0,4.5 7.2,4.9 C8.2,3.6 10.2,3.2 12.0,3.2 C13.8,3.2 15.8,3.6 16.8,4.9 C18.0,4.5 19.5,4.6 20.2,5.4 C21.2,6.6 20.4,8.0 18.4,8.0 Z"
+                    fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M9.0,10.6 L15.0,10.6 C16.0,13.6 16.6,17.4 16.2,21.1 L7.8,21.1 C7.4,17.4 8.0,13.6 9.0,10.6 Z"
+                    fill="currentColor" fill-opacity="0.24" />
+                  <path
+                    d="M9.0,10.6 L6.2,8.0 M11.2,10.4 L10.2,8.0 M12.8,10.4 L13.8,8.0 M15.0,10.6 L17.8,8.0 M9.0,10.6 C8.0,13.6 7.4,17.4 7.8,21.1 M15.0,10.6 C16.0,13.6 16.6,17.4 16.2,21.1 M6.4,21.1 L17.6,21.1"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 <span class="island-num">05</span>
               </span>
               <span class="badge badge-pro" data-i18n="badgePro5">Pro · 125 Punkte</span>
             </div>
             <h3 data-i18n="island5Title">Tropen &amp; Savanne</h3>
-            <p data-i18n="island5Body">Exotische Vielfalt mit Palmen, Baobab, Monstera, Paradiesvogelblume und fünf Kakteen-Arten.</p>
+            <p data-i18n="island5Body">Exotische Vielfalt mit Palmen, Baobab, Monstera, Paradiesvogelblume und fünf
+              Kakteen-Arten.</p>
             <div class="shot-placeholder">
               <span class="shot-tag" data-i18n="phTag">Vorschau folgt</span>
-              <span class="shot-spec" data-i18n="phIsland5">Palmen, Baobab und fünf Kakteen-Arten für sonnige Tage.</span>
+              <span class="shot-spec" data-i18n="phIsland5">Palmen, Baobab und fünf Kakteen-Arten für sonnige
+                Tage.</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Mascot & Additional Needed Shots -->
-    <section class="chapter theme-dark" id="begleiter" data-theme="dark">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="section-kicker" data-i18n="mascotKicker">Dein Eichhörnchen</div>
-            <h2 class="section-title" data-i18n="mascotTitle">Persönlichkeit statt trockenem Tracker.</h2>
-          </div>
-          <p class="section-desc" data-i18n="mascotDesc">
-            Unser Maskottchen reagiert auf deinen Tag: Es trinkt mit dir mit, erinnert freundlich und belohnt deine Serien mit Eicheln und Mystery Seeds.
-          </p>
-        </div>
-
-        <div class="mascot-row">
-          <article class="mascot-card reveal">
-            <img
-              src="./assets/media/mascot-waving.webp"
-              width="462"
-              height="520"
-              loading="lazy"
-              decoding="async"
-              alt="Eichhörnchen winkt freundlich"
-              data-i18n-alt="m1Alt">
-            <h3 data-i18n="m1Title">Begrüßung &amp; Tipps</h3>
-            <p data-i18n="m1Body">Führt dich entspannt durch den ersten Start und die Samen-Wahl.</p>
-          </article>
-
-          <article class="mascot-card reveal">
-            <img
-              src="./assets/media/mascot-drinking.webp"
-              width="455"
-              height="520"
-              loading="lazy"
-              decoding="async"
-              alt="Eichhörnchen trinkt aus einer Wasserflasche"
-              data-i18n-alt="m2Alt">
-            <h3 data-i18n="m2Title">Schluck für Schluck</h3>
-            <p data-i18n="m2Body">Freut sich jedes Mal kurz mit, wenn du ein Glas Wasser einträgst.</p>
-          </article>
-
-          <article class="mascot-card reveal">
-            <img
-              src="./assets/media/mascot-joy.webp"
-              width="382"
-              height="520"
-              loading="lazy"
-              decoding="async"
-              alt="Eichhörnchen jubelt mit erhobener Wasserflasche"
-              data-i18n-alt="m3Alt">
-            <h3 data-i18n="m3Title">Tagesziel erreicht</h3>
-            <p data-i18n="m3Body">Feiert deinen 100 %-Moment, bevor dein fertiger Baum in den Hain wandert.</p>
-          </article>
-        </div>
-
-        <div class="missing-extra">
-          <div class="shot-placeholder reveal">
-            <span class="shot-tag" data-i18n="phExtra1Tag">Samensystem</span>
-            <span class="shot-spec" data-i18n="phSeedPicker"><strong>Samen-Picker &amp; Mystery Seed:</strong> Wähle Tages-Pflanze, Wochen-Baum oder Lebensbaum und schalte alle drei Tage neue Arten frei.</span>
-          </div>
-
-          <div class="shot-placeholder reveal">
-            <span class="shot-tag" data-i18n="phExtra2Tag">Hain-Ansicht</span>
-            <span class="shot-spec" data-i18n="phPhotoStudio"><strong>Freier Blick auf deinen Hain:</strong> Betrachte ausgewachsene Bäume mit Blüten und Früchten aus jedem Winkel.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Platforms -->
-    <section class="chapter theme-light" id="platforms" data-theme="light">
+    <section class="chapter theme-light" id="platforms" data-theme="light" style="border-top: 1px solid var(--line-light);">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
@@ -2061,7 +2160,8 @@
             <h2 class="section-title" data-i18n="platTitle">Local-First, werbefrei und ohne Account-Zwang.</h2>
           </div>
           <p class="section-desc" data-i18n="platDesc">
-            Deine Trinkdaten bleiben auf deinem Gerät. Alle funktionalen Features sind kostenlos: Nur zusätzliche Inseln und Samen sind in Pro.
+            Deine Trinkdaten bleiben auf deinem Gerät. Alle funktionalen Features sind kostenlos: Nur zusätzliche Inseln
+            und Samen sind in Pro.
           </p>
         </div>
 
@@ -2069,11 +2169,14 @@
           <article class="platform-card reveal">
             <span class="status-chip status-ready" data-i18n="androidStatus">Android · Bald bei Google Play</span>
             <h3>Android</h3>
-            <p data-i18n="androidBody">Waterwoods erscheint zuerst für Android bei Google Play. Die erste Insel mit 12 Arten ist ab Tag 1 kostenlos dabei.</p>
-            <form class="waitlist-form" data-waitlist-form data-platform="Android" action="https://formspree.io/f/xoewkrbe" method="POST" novalidate>
+            <p data-i18n="androidBody">Waterwoods erscheint zuerst für Android bei Google Play. Die erste Insel mit 12
+              Arten ist ab Tag 1 kostenlos dabei.</p>
+            <form class="waitlist-form" data-waitlist-form data-platform="Android"
+              action="https://formspree.io/f/xoewkrbe" method="POST" novalidate>
               <input type="hidden" name="platform" value="Android">
               <label class="sr-only" for="androidWaitlistEmail" data-i18n="waitlistLabel">E-Mail-Adresse</label>
-              <input id="androidWaitlistEmail" name="email" type="email" autocomplete="email" placeholder="deine@mail.de" required data-i18n-placeholder="waitlistPlaceholder">
+              <input id="androidWaitlistEmail" name="email" type="email" autocomplete="email"
+                placeholder="deine@mail.de" required data-i18n-placeholder="waitlistPlaceholder">
               <button type="submit" class="btn btn-dark" data-i18n="waitlistBtn">Erinnern lassen</button>
             </form>
             <p class="waitlist-msg" aria-live="polite"></p>
@@ -2082,11 +2185,14 @@
           <article class="platform-card is-ios reveal">
             <span class="status-chip status-wip" data-i18n="iosStatus">iOS · In Arbeit</span>
             <h3>iOS</h3>
-            <p data-i18n="iosBody">Die iOS-Version ist in Entwicklung. Trag dich kurz ein, wenn wir dir zum Start einmalig Bescheid geben dürfen.</p>
-            <form class="waitlist-form" id="iosWaitlistForm" data-waitlist-form data-platform="iOS" action="https://formspree.io/f/xoewkrbe" method="POST" novalidate>
+            <p data-i18n="iosBody">Die iOS-Version ist in Entwicklung. Trag dich kurz ein, wenn wir dir zum Start
+              einmalig Bescheid geben dürfen.</p>
+            <form class="waitlist-form" id="iosWaitlistForm" data-waitlist-form data-platform="iOS"
+              action="https://formspree.io/f/xoewkrbe" method="POST" novalidate>
               <input type="hidden" name="platform" value="iOS">
               <label class="sr-only" for="waitlistEmail" data-i18n="waitlistLabel">E-Mail-Adresse</label>
-              <input id="waitlistEmail" name="email" type="email" autocomplete="email" placeholder="deine@mail.de" required data-i18n-placeholder="waitlistPlaceholder">
+              <input id="waitlistEmail" name="email" type="email" autocomplete="email" placeholder="deine@mail.de"
+                required data-i18n-placeholder="waitlistPlaceholder">
               <button type="submit" class="btn btn-primary" data-i18n="waitlistBtn">Erinnern lassen</button>
             </form>
             <p class="waitlist-msg" id="waitlistMsg" aria-live="polite"></p>
@@ -2101,8 +2207,10 @@
       <div class="footer-brand">Waterwoods</div>
       <div class="footer-links">
         <a href="https://jetcore.de/" target="_blank" rel="noopener noreferrer">JetCore</a>
-        <a href="https://jetcore.de/impressum.html" target="_blank" rel="noopener noreferrer" data-i18n="footerLegal">Impressum</a>
-        <a href="https://jetcore.de/datenschutz.html#wassertracker" target="_blank" rel="noopener noreferrer" data-i18n="footerPrivacy">Datenschutz</a>
+        <a href="https://jetcore.de/impressum.html" target="_blank" rel="noopener noreferrer"
+          data-i18n="footerLegal">Impressum</a>
+        <a href="https://jetcore.de/datenschutz.html#wassertracker" target="_blank" rel="noopener noreferrer"
+          data-i18n="footerPrivacy">Datenschutz</a>
         <a href="mailto:support@jetcore.de" data-i18n="footerSupport">Support</a>
       </div>
     </div>
@@ -2119,7 +2227,6 @@
           navRitual: 'Prinzip',
           navApp: 'Die App',
           navIslands: 'Inseln',
-          navMascot: 'Begleiter',
           navPlatforms: 'Android & iOS',
           heroKicker: 'Wassertracker mit eigenem Hain',
           heroLead: 'Für alle, die im Fokus-Tunnel ständig vergessen zu trinken: Mit jedem Glas wächst dein eigener Hain über fünf Inseln.',
@@ -2136,12 +2243,12 @@
           step1Title: 'Mit einem Tipp loggen',
           step1Body: 'Wähle dein Lieblingsgefäß und trage jeden Schluck in Sekunden ein. Kein umständliches Suchen, keine Werbung.',
           step2Title: 'Dein eigenes Tempo wählen',
-          step2Body: 'Tages-Pflanze (1 Ziel), Wochen-Baum (7 Ziele) oder Lebensbaum (20 Ziele). Kein Bestrafungs-Stress: Bäume sterben nie, sondern ruhen nur bis zum nächsten Glas.',
+          step2Body: 'Tages-Pflanze (1 Ziel), Wochen-Baum (7 Ziele) oder Lebensbaum (20 Ziele).',
           step3Title: 'Ein wachsender Hain',
-          step3Body: 'Abgeschlossene Gewächse pflanzt du auf deine Insel. Mit der Zeit entstehen Moossteine, Wildblumen, Glühwürmchen und sogar ein fließender Wasserfall.',
+          step3Body: 'Abgeschlossene Gewächse pflanzt du auf deine Insel.',
           mascotWaveAlt: 'Das freundliche Eichhörnchen-Maskottchen von Waterwoods winkt mit einer Wasserflasche',
           mascotIntroTitle: 'Immer an deiner Seite',
-          mascotIntroBody: 'Unser Eichhörnchen begrüßt dich morgens, feiert dein Tagesziel und schenkt dir alle drei Tage neue Mystery Seeds.',
+          mascotIntroBody: 'Dein Eichhörnchen begrüßt dich morgens, feiert dein Tagesziel und findet neue Pflanzen-Samen.',
           appKicker: 'Echte App-Einblicke',
           appTitle: 'Ruhige Atmosphäre, klares Design.',
           appDesc: 'Drei Ansichten direkt aus der aktuellen Android-Version: deine wachsende Eiche, die Blaufichte auf ihrer Insel und die Gefäßauswahl mit einem Tipp.',
@@ -2181,27 +2288,11 @@
           island5Title: 'Tropen & Savanne',
           island5Body: 'Exotische Vielfalt mit Palmen, Baobab, Monstera, Paradiesvogelblume und fünf Kakteen-Arten.',
           phTag: 'Vorschau folgt',
-          phExtra1Tag: 'Samensystem',
-          phExtra2Tag: 'Hain-Ansicht',
           phIsland1: 'Mit Fluss, Wasserfall und Platz für deinen ersten wachsenden Hain.',
           phIsland2: 'Nadelbäume, Bergkiefern und hochalpine Blüten im klaren Berglicht.',
           phIsland3: 'Warmes Tageslicht, Olivenbäume, Zitronen und blühender Lavendel.',
           phIsland4: 'Sakura-Kirschblüten, Blauregen und ein stiller Wasserlauf.',
           phIsland5: 'Palmen, Baobab und fünf Kakteen-Arten für sonnige Tage.',
-          mascotKicker: 'Dein Eichhörnchen',
-          mascotTitle: 'Persönlichkeit statt trockenem Tracker.',
-          mascotDesc: 'Unser Maskottchen reagiert auf deinen Tag: Es trinkt mit dir mit, erinnert freundlich und belohnt deine Serien mit Eicheln und Mystery Seeds.',
-          m1Alt: 'Eichhörnchen winkt freundlich',
-          m1Title: 'Begrüßung & Tipps',
-          m1Body: 'Führt dich entspannt durch den ersten Start und die Samen-Wahl.',
-          m2Alt: 'Eichhörnchen trinkt aus einer Wasserflasche',
-          m2Title: 'Schluck für Schluck',
-          m2Body: 'Freut sich jedes Mal kurz mit, wenn du ein Glas Wasser einträgst.',
-          m3Alt: 'Eichhörnchen jubelt mit erhobener Wasserflasche',
-          m3Title: 'Tagesziel erreicht',
-          m3Body: 'Feiert deinen 100 %-Moment, bevor dein fertiger Baum in den Hain wandert.',
-          phSeedPicker: 'Samen-Picker & Mystery Seed: Wähle Tages-Pflanze, Wochen-Baum oder Lebensbaum und schalte alle drei Tage neue Arten frei.',
-          phPhotoStudio: 'Freier Blick auf deinen Hain: Betrachte ausgewachsene Bäume mit Blüten und Früchten aus jedem Winkel.',
           platKicker: 'Verfügbarkeit',
           platTitle: 'Local-First, werbefrei und ohne Account-Zwang.',
           platDesc: 'Deine Trinkdaten bleiben auf deinem Gerät. Alle funktionalen Features sind kostenlos: Nur zusätzliche Inseln und Samen sind in Pro.',
@@ -2227,7 +2318,6 @@
           navRitual: 'Concept',
           navApp: 'The App',
           navIslands: 'Islands',
-          navMascot: 'Companion',
           navPlatforms: 'Android & iOS',
           heroKicker: 'Hydration tracker with a living grove',
           heroLead: 'For anyone who forgets to drink while deep in focus: every glass grows your personal grove across five floating islands.',
@@ -2244,12 +2334,12 @@
           step1Title: 'Log in one tap',
           step1Body: 'Pick your favorite glass or bottle and log a sip in seconds. No clutter, no ads.',
           step2Title: 'Grow at your own pace',
-          step2Body: 'Daily plant (1 goal), weekly tree (7 goals), or eternal tree (20 goals). No punishment: trees never die, they only rest until your next glass.',
+          step2Body: 'Daily plant (1 goal), weekly tree (7 goals), or eternal tree (20 goals).',
           step3Title: 'A living grove',
-          step3Body: 'Plant finished trees onto your island. Over time mossy stones, wildflowers, fireflies, and a flowing waterfall appear.',
+          step3Body: 'Plant finished trees and plants onto your island.',
           mascotWaveAlt: 'The friendly Waterwoods squirrel mascot waving with a water bottle',
           mascotIntroTitle: 'Always by your side',
-          mascotIntroBody: 'Our squirrel greets you in the morning, celebrates your daily goal, and brings new Mystery Seeds every three days.',
+          mascotIntroBody: 'Your squirrel greets you in the morning, celebrates your daily goal, and finds new plant seeds.',
           appKicker: 'Real app glimpses',
           appTitle: 'Calm atmosphere, clear design.',
           appDesc: 'Three screens straight from the current Android build: your growing oak, the blue spruce on its island, and one-tap vessel logging.',
@@ -2289,27 +2379,11 @@
           island5Title: 'Tropics & Savanna',
           island5Body: 'Exotic flora with palms, baobab, monstera, bird of paradise, and five cacti.',
           phTag: 'Preview soon',
-          phExtra1Tag: 'Seed system',
-          phExtra2Tag: 'Grove view',
           phIsland1: 'A river, a waterfall, and room for your first growing grove.',
           phIsland2: 'Conifers, mountain pines, and alpine blooms in crisp light.',
           phIsland3: 'Warm daylight, olive trees, citrus, and blooming lavender.',
           phIsland4: 'Sakura cherry blossoms, wisteria, and a quiet stream.',
           phIsland5: 'Palms, baobab, and five cactus species for sunny days.',
-          mascotKicker: 'Your squirrel companion',
-          mascotTitle: 'Personality over dry tracking.',
-          mascotDesc: 'Our mascot reacts to your day: sipping with you, nudging gently, and rewarding streaks with acorns and Mystery Seeds.',
-          m1Alt: 'Squirrel waving happily',
-          m1Title: 'Welcome & tips',
-          m1Body: 'Guides you gently through onboarding and picking your next seed.',
-          m2Alt: 'Squirrel drinking from a water bottle',
-          m2Title: 'Sip by sip',
-          m2Body: 'Joins in with a quick reaction every time you log water.',
-          m3Alt: 'Squirrel jumping with joy holding a water bottle',
-          m3Title: 'Daily goal hit',
-          m3Body: 'Celebrates your 100% moment before your finished tree joins the grove.',
-          phSeedPicker: 'Seed Picker & Mystery Seed: pick a daily plant, weekly tree, or eternal tree, and unlock new species every three days.',
-          phPhotoStudio: 'Free look around your grove: inspect full-grown trees with blossoms and fruit from any angle.',
           platKicker: 'Availability',
           platTitle: 'Local-first, ad-free, no forced account.',
           platDesc: 'Your hydration data stays on your device. Every functional feature is free: only extra islands and seeds are in Pro.',
