@@ -1365,6 +1365,29 @@
       line-height: 1.55;
     }
 
+    .island-shot {
+      margin-top: auto;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 11;
+      border: 1px solid var(--line-light);
+      background: rgba(11, 31, 36, 0.06);
+    }
+
+    .island-shot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-out);
+    }
+
+    @media (hover: hover) {
+      .island-card:hover .island-shot img {
+        transform: scale(1.035);
+      }
+    }
+
     /* Designed Screenshot Placeholder */
     .shot-placeholder {
       position: relative;
@@ -1925,8 +1948,8 @@
             <h2 class="section-title" data-i18n="appTitle">Ruhige Atmosphäre, klares Design.</h2>
           </div>
           <p class="section-desc" data-i18n="appDesc">
-            Drei Ansichten direkt aus der aktuellen Android-Version: deine wachsende Eiche, die Blaufichte auf ihrer
-            Insel und die Gefäßauswahl mit einem Tipp.
+            Drei Ansichten direkt aus der aktuellen Android-Version: deine wachsende Eiche, die Trauerweide im
+            Nachthimmel und das Entdeckungen-Fenster mit 82 Arten.
           </p>
         </div>
 
@@ -1934,9 +1957,10 @@
           <article class="screen-card reveal">
             <div class="phone-frame">
               <img class="js-locale-img" data-de="./assets/media/app-oak-de.webp"
-                data-en="./assets/media/app-oak-en.webp" src="./assets/media/app-oak-de.webp" width="519" height="1080"
+                data-en="./assets/media/app-oak-en.webp" src="./assets/media/app-oak-de.webp" width="540" height="1124"
                 loading="lazy" decoding="async"
-                alt="Waterwoods App-Ansicht mit wachsender Eiche bei 80 Prozent Tagesziel" data-i18n-alt="screenOakAlt">
+                alt="Waterwoods App-Ansicht mit wachsender Eiche bei 93 Prozent Tagesziel im Nachthimmel"
+                data-i18n-alt="screenOakAlt">
             </div>
             <div class="screen-meta">
               <h3 data-i18n="screenOakTitle">Deine Eiche wächst mit</h3>
@@ -1946,28 +1970,31 @@
 
           <article class="screen-card reveal">
             <div class="phone-frame">
-              <img class="js-locale-img" data-de="./assets/media/app-spruce-de.webp"
-                data-en="./assets/media/app-spruce-en.webp" src="./assets/media/app-spruce-de.webp" width="498"
-                height="1024" loading="lazy" decoding="async"
-                alt="Waterwoods App-Ansicht mit Blaufichte auf schwimmender Insel" data-i18n-alt="screenSpruceAlt">
+              <img class="js-locale-img" data-de="./assets/media/app-willow-de.webp"
+                data-en="./assets/media/app-willow-en.webp" src="./assets/media/app-willow-de.webp" width="540"
+                height="1095" loading="lazy" decoding="async"
+                alt="Waterwoods App-Ansicht mit Trauerweide auf schwimmender Insel im Mondlicht"
+                data-i18n-alt="screenSpruceAlt">
             </div>
             <div class="screen-meta">
               <h3 data-i18n="screenSpruceTitle">Eigener Charakter pro Art</h3>
-              <p data-i18n="screenSpruceBody">Jeder Baum und jede Blume sieht anders aus, von der Birke bis zur
-                Blaufichte.</p>
+              <p data-i18n="screenSpruceBody">Jeder Baum und jede Blume sieht anders aus, von der Eiche bis zur
+                Trauerweide.</p>
             </div>
           </article>
 
           <article class="screen-card reveal">
             <div class="phone-frame">
-              <img class="js-locale-img" data-de="./assets/media/app-vessels-de.webp"
-                data-en="./assets/media/app-vessels-en.webp" src="./assets/media/app-vessels-de.webp" width="530"
-                height="1080" loading="lazy" decoding="async" alt="Schnelle Gefäßauswahl in der Waterwoods App"
+              <img class="js-locale-img" data-de="./assets/media/app-discoveries-de.webp"
+                data-en="./assets/media/app-discoveries-en.webp" src="./assets/media/app-discoveries-de.webp"
+                width="540" height="1124" loading="lazy" decoding="async"
+                alt="Entdeckungen-Übersicht mit 82 Pflanzen- und Baumarten in der Waterwoods App"
                 data-i18n-alt="screenVesselsAlt">
             </div>
             <div class="screen-meta">
-              <h3 data-i18n="screenVesselsTitle">Gefäße in einem Tipp</h3>
-              <p data-i18n="screenVesselsBody">Tasse, Glas, Karaffe oder Sportflasche passend zu deinem Alltag.</p>
+              <h3 data-i18n="screenVesselsTitle">82 Arten &amp; fünf Biome</h3>
+              <p data-i18n="screenVesselsBody">Schalte nach und nach neue Pflanzen, seltene Varianten und ganze Inseln
+                frei.</p>
             </div>
           </article>
         </div>
@@ -2033,10 +2060,9 @@
             <h3 data-i18n="island1Title">Gemäßigter Wald</h3>
             <p data-i18n="island1Body">Deine Start-Insel mit 12 kuratierten Arten: Eiche, Birke, Ahorn, Trauerweide,
               Apfelbaum, Goldregen sowie 6 Blumen und Farnen.</p>
-            <div class="shot-placeholder">
-              <span class="shot-tag" data-i18n="phTag">Vorschau folgt</span>
-              <span class="shot-spec" data-i18n="phIsland1">Mit Fluss, Wasserfall und Platz für deinen ersten wachsenden
-                Hain.</span>
+            <div class="island-shot">
+              <img src="./assets/media/biome-woodland.webp" width="960" height="660" loading="lazy" decoding="async"
+                alt="Gemäßigter Wald mit Eichen, Lärchen, Blaufichten und Flusslauf" data-i18n-alt="phIsland1">
             </div>
           </article>
 
@@ -2058,10 +2084,9 @@
             <h3 data-i18n="island2Title">Alpines Hochland</h3>
             <p data-i18n="island2Body">Kühle Bergluft, Nadelbäume wie Blaufichte und Bergkiefer sowie Alpenrosen und
               Edelweiß.</p>
-            <div class="shot-placeholder">
-              <span class="shot-tag" data-i18n="phTag">Vorschau folgt</span>
-              <span class="shot-spec" data-i18n="phIsland2">Nadelbäume, Bergkiefern und hochalpine Blüten im klaren
-                Berglicht.</span>
+            <div class="island-shot">
+              <img src="./assets/media/biome-alpine.webp" width="960" height="660" loading="lazy" decoding="async"
+                alt="Alpines Hochland mit Blaufichten vor schneebedeckten Berggipfeln" data-i18n-alt="phIsland2">
             </div>
           </article>
 
@@ -2084,10 +2109,10 @@
             <h3 data-i18n="island3Title">Mediterrane Sonne</h3>
             <p data-i18n="island3Body">Warme Hügel und Küstenhaine mit Pinien, Oliven- und Zitronenbäumen sowie
               duftendem Lavendel.</p>
-            <div class="shot-placeholder">
-              <span class="shot-tag" data-i18n="phTag">Vorschau folgt</span>
-              <span class="shot-spec" data-i18n="phIsland3">Warmes Tageslicht, Olivenbäume, Zitronen und blühender
-                Lavendel.</span>
+            <div class="island-shot">
+              <img src="./assets/media/biome-mediterranean.webp" width="960" height="660" loading="lazy" decoding="async"
+                alt="Mediterrane Insel mit Pinien, Olivenbäumen, Zitronenbäumen und türkisem Wasser"
+                data-i18n-alt="phIsland3">
             </div>
           </article>
 
@@ -2113,10 +2138,9 @@
             <h3 data-i18n="island4Title">Blütental</h3>
             <p data-i18n="island4Body">Eine ruhige Oase aus Sakura-Kirschblüten, Blauregen, Magnolien, Bambus und
               Heiligem Lotus.</p>
-            <div class="shot-placeholder">
-              <span class="shot-tag" data-i18n="phTag">Vorschau folgt</span>
-              <span class="shot-spec" data-i18n="phIsland4">Sakura-Kirschblüten, Blauregen und ein stiller
-                Wasserlauf.</span>
+            <div class="island-shot">
+              <img src="./assets/media/biome-blossom.webp" width="960" height="660" loading="lazy" decoding="async"
+                alt="Blütental mit rosa Sakura-Kirschblüten, Magnolien und ruhigem Bachlauf" data-i18n-alt="phIsland4">
             </div>
           </article>
 
@@ -2141,10 +2165,10 @@
             <h3 data-i18n="island5Title">Tropen &amp; Savanne</h3>
             <p data-i18n="island5Body">Exotische Vielfalt mit Palmen, Baobab, Monstera, Paradiesvogelblume und fünf
               Kakteen-Arten.</p>
-            <div class="shot-placeholder">
-              <span class="shot-tag" data-i18n="phTag">Vorschau folgt</span>
-              <span class="shot-spec" data-i18n="phIsland5">Palmen, Baobab und fünf Kakteen-Arten für sonnige
-                Tage.</span>
+            <div class="island-shot">
+              <img src="./assets/media/biome-savanna.webp" width="960" height="660" loading="lazy" decoding="async"
+                alt="Tropen- und Savannen-Insel mit Flammenbäumen, Akazien, Kokospalmen und roten Felsen"
+                data-i18n-alt="phIsland5">
             </div>
           </article>
         </div>
@@ -2253,16 +2277,16 @@
           mascotIntroBody: 'Dein Eichhörnchen begrüßt dich morgens, feiert dein Tagesziel und findet neue Pflanzen-Samen.',
           appKicker: 'Echte App-Einblicke',
           appTitle: 'Ruhige Atmosphäre, klares Design.',
-          appDesc: 'Drei Ansichten direkt aus der aktuellen Android-Version: deine wachsende Eiche, die Blaufichte auf ihrer Insel und die Gefäßauswahl mit einem Tipp.',
-          screenOakAlt: 'Waterwoods App-Ansicht mit wachsender Eiche bei 80 Prozent Tagesziel',
+          appDesc: 'Drei Ansichten direkt aus der aktuellen Android-Version: deine wachsende Eiche, die Trauerweide im Nachthimmel und das Entdeckungen-Fenster mit 82 Arten.',
+          screenOakAlt: 'Waterwoods App-Ansicht mit wachsender Eiche bei 93 Prozent Tagesziel im Nachthimmel',
           screenOakTitle: 'Deine Eiche wächst mit',
           screenOakBody: 'Vom Setzling bis zur prächtigen Krone direkt auf der Startseite.',
-          screenSpruceAlt: 'Waterwoods App-Ansicht mit Blaufichte auf schwimmender Insel',
+          screenSpruceAlt: 'Waterwoods App-Ansicht mit Trauerweide auf schwimmender Insel im Mondlicht',
           screenSpruceTitle: 'Eigener Charakter pro Art',
-          screenSpruceBody: 'Jeder Baum und jede Blume sieht anders aus, von der Birke bis zur Blaufichte.',
-          screenVesselsAlt: 'Schnelle Gefäßauswahl in der Waterwoods App',
-          screenVesselsTitle: 'Gefäße in einem Tipp',
-          screenVesselsBody: 'Tasse, Glas, Karaffe oder Sportflasche passend zu deinem Alltag.',
+          screenSpruceBody: 'Jeder Baum und jede Blume sieht anders aus, von der Eiche bis zur Trauerweide.',
+          screenVesselsAlt: 'Entdeckungen-Übersicht mit 82 Pflanzen- und Baumarten in der Waterwoods App',
+          screenVesselsTitle: '82 Arten & fünf Biome',
+          screenVesselsBody: 'Schalte nach und nach neue Pflanzen, seltene Varianten und ganze Inseln frei.',
           feat1Title: 'Immer im Blick, ob du auf Kurs bist',
           feat1Body: 'Dir wird laufend angezeigt, ob du gut auf Kurs für dein heutiges Tagesziel liegst.',
           feat2Title: 'Health Connect & Sport',
@@ -2345,16 +2369,16 @@
           mascotIntroBody: 'Your squirrel greets you in the morning, celebrates your daily goal, and finds new plant seeds.',
           appKicker: 'Real app glimpses',
           appTitle: 'Calm atmosphere, clear design.',
-          appDesc: 'Three screens straight from the current Android build: your growing oak, the blue spruce on its island, and one-tap vessel logging.',
-          screenOakAlt: 'Waterwoods app showing a growing oak tree at 80 percent daily goal',
+          appDesc: 'Three screens straight from the current Android build: your growing oak, the weeping willow under the night sky, and the Discoveries catalog with 82 species.',
+          screenOakAlt: 'Waterwoods app showing a growing oak tree at 93 percent daily goal under the night sky',
           screenOakTitle: 'Watch your oak grow',
           screenOakBody: 'From sapling to full canopy right on the home screen.',
-          screenSpruceAlt: 'Waterwoods app showing a blue spruce on a floating island',
+          screenSpruceAlt: 'Waterwoods app showing a weeping willow on a floating island in moonlight',
           screenSpruceTitle: 'Distinct character per species',
-          screenSpruceBody: 'Every tree and flower has its own silhouette, from birch to blue spruce.',
-          screenVesselsAlt: 'Quick vessel picker inside the Waterwoods app',
-          screenVesselsTitle: 'Vessels in a single tap',
-          screenVesselsBody: 'Cup, glass, carafe, or sport bottle tailored to your routine.',
+          screenSpruceBody: 'Every tree and flower has its own silhouette, from oak to weeping willow.',
+          screenVesselsAlt: 'Discoveries catalog with 82 plant and tree species inside the Waterwoods app',
+          screenVesselsTitle: '82 species & five biomes',
+          screenVesselsBody: 'Unlock new plants, rare variants, and entire islands as your grove grows.',
           feat1Title: 'Always know if you are on track',
           feat1Body: 'Clear pacing shows at a glance whether you are on track for today’s hydration goal.',
           feat2Title: 'Health Connect & workouts',
